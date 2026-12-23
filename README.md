@@ -1,40 +1,48 @@
 # 12Vrobot
 
-M500 四驱轮式小车：从 ROS `/cmd_vel` 到电机这条主线用到的源码。
+多车型下位机主线源码仓库。每款车单独一个目录，后面新增车型时按同样结构追加即可。
 
 仓库地址：https://github.com/1104546057-cloud/12Vrobot
 
-## 目录
+## 车型目录
+
+| 目录 | 车型 | 主线 |
+|---|---|---|
+| `M500_4WD/` | M500 四驱轮式车 | ROS `/cmd_vel` → 串口 3 → 四轮速度 → PWM → 电机 |
+| `L150Pro_Akm/` | WHEELTEC L150Pro 阿克曼车 | APP / 手柄 → 后轮速度 + 前轮舵机 → 电机 |
+
+后续车型建议继续使用：
+
+```text
+<车型目录>/
+  STM32/
+  ROS1/          # 如果这款车有 ROS 驱动
+  ROS2/
+  keyboard/
+docs/
+  <车型目录>/主线详解.md
+```
+
+## 文档
+
+| 文档 | 说明 |
+|---|---|
+| [`docs/M500_4WD/cmd_vel到电机主线详解.md`](docs/M500_4WD/cmd_vel到电机主线详解.md) | M500 从 `/cmd_vel` 到电机 |
+| [`docs/L150Pro_Akm/控制到电机主线详解.md`](docs/L150Pro_Akm/控制到电机主线详解.md) | L150Pro 阿克曼从控制指令到电机和舵机 |
+
+## M500_4WD
 
 | 目录 | 内容 |
 |---|---|
-| `STM32/` | 下位机 STM32F407 蓝牙/ROS 固件中，主线相关源码 |
-| `ROS1/` | ROS1 底盘驱动 `dlrobot_robot` |
-| `ROS2/` | ROS2 底盘驱动 `turn_on_dlrobot_robot` |
-| `keyboard/` | 发布 `/cmd_vel` 的键盘遥控节点 |
+| `M500_4WD/STM32/` | STM32F407 蓝牙/ROS 固件主线源码 |
+| `M500_4WD/ROS1/` | ROS1 底盘驱动 |
+| `M500_4WD/ROS2/` | ROS2 底盘驱动 |
+| `M500_4WD/keyboard/` | 发布 `/cmd_vel` 的键盘节点 |
 
-## STM32
+## L150Pro_Akm
 
-| 文件 | 作用 |
+| 目录 | 内容 |
 |---|---|
-| `STM32/USER/main.c` | 程序入口，创建控制任务 |
-| `STM32/BALANCE/system.c` / `system.h` | 初始化、`Move_X/Y/Z`、PI 参数、电机结构体 |
-| `STM32/BALANCE/robot_select_init.c` / `.h` | 电位器选车型，M500 四驱参数和方向宏 |
-| `STM32/BALANCE/balance.c` / `balance.h` | 10 ms 控制循环、四驱逆解、PI、PWM 输出 |
-| `STM32/HARDWARE/usartx.c` / `usartx.h` | 串口 3 收 ROS 帧、回传实际速度 |
-| `STM32/HARDWARE/encoder.c` / `encoder.h` | 读四个编码器脉冲 |
-| `STM32/HARDWARE/motor.c` / `motor.h` | PWM 定时器初始化和引脚宏 |
-| `STM32/HARDWARE/MPU6050/MPU6050.c` / `mpu6050.h` | 开机约 10 秒锁住电机 |
+| `L150Pro_Akm/STM32/` | C30D V2.0 霍尔编码器固件主线源码 |
 
-## ROS
-
-| 文件 | 作用 |
-|---|---|
-| `ROS1/src/dlrobot_robot.cpp` | 订阅 `/cmd_vel`，打包 11 字节串口帧 |
-| `ROS1/include/dlrobot_robot.h` | 帧头 `0x7B`、帧尾 `0x7D` |
-| `ROS1/launch/base_serial.launch` | 启动底盘驱动 |
-| `ROS1/scripts/dlrobot_udev.sh` | 串口别名 |
-| `ROS2/src/dlrobot_robot.cpp` | ROS2 侧对应回调和串口 |
-| `keyboard/ros1/scripts/turtlebot_teleop_key.py` | ROS1 键盘发布速度 |
-| `keyboard/ros1/launch/keyboard_teleop.launch` | ROS1 键盘启动 |
-| `keyboard/ros2/dlrobot_keyboard.py` | ROS2 键盘发布 `cmd_vel` |
+这套 L150Pro 资料包里的 V2.0 固件以 APP、手柄、雷达和巡线为主。串口 1 的 ROS 接收中断目前只读数据、不解析速度帧。
