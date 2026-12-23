@@ -1,6 +1,6 @@
 #include "usartx.h"
 SEND_DATA Send_Data;
-RECEIVE_DATA Receive_Data;//½ÓÊÕÊı¾İµÄ
+RECEIVE_DATA Receive_Data;//æ¥æ”¶æ•°æ®çš„
 extern int Time_count;
 u8 flag_uart5_rev=0;
 char uart5_buf[255];
@@ -11,9 +11,9 @@ int num;
 Function: Usartx3, Usartx1,Usartx5 and CAN send data task 
 Input   : none
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú3¡¢´®¿Ú1¡¢´®¿Ú5¡¢CAN·¢ËÍÊı¾İÈÎÎñ
-Èë¿Ú²ÎÊı£ºÎŞ
-·µ»Ø  Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£3ã€ä¸²å£1ã€ä¸²å£5ã€CANå‘é€æ•°æ®ä»»åŠ¡
+å…¥å£å‚æ•°ï¼šæ— 
+è¿”å›  å€¼ï¼šæ— 
 **************************************************************************/
 void data_task(void *pvParameters)
 {
@@ -22,15 +22,15 @@ void data_task(void *pvParameters)
    while(1)
     {	
 			//The task is run at 20hz
-			//´ËÈÎÎñÒÔ20HzµÄÆµÂÊÔËĞĞ
+			//æ­¤ä»»åŠ¡ä»¥20Hzçš„é¢‘ç‡è¿è¡Œ
 			vTaskDelayUntil(&lastWakeTime, F2T(RATE_20_HZ));
 			//Assign the data to be sent
-			//¶ÔÒª½øĞĞ·¢ËÍµÄÊı¾İ½øĞĞ¸³Öµ
+			//å¯¹è¦è¿›è¡Œå‘é€çš„æ•°æ®è¿›è¡Œèµ‹å€¼
 			data_transition(); 
-			USART1_SEND();     //Serial port 1 sends data //´®¿Ú1·¢ËÍÊı¾İ
-			USART3_SEND();     //Serial port 3 (ROS) sends data  //´®¿Ú3(ROS)·¢ËÍÊı¾İ
-		//	USART5_SEND();	   //Serial port 5 sends data //´®¿Ú5·¢ËÍÊı¾İ
-			CAN_SEND();        //CAN send data //CAN·¢ËÍÊı¾İ	
+			USART1_SEND();     //Serial port 1 sends data //ä¸²å£1å‘é€æ•°æ®
+			USART3_SEND();     //Serial port 3 (ROS) sends data  //ä¸²å£3(ROS)å‘é€æ•°æ®
+		//	USART5_SEND();	   //Serial port 5 sends data //ä¸²å£5å‘é€æ•°æ®
+			CAN_SEND();        //CAN send data //CANå‘é€æ•°æ®	
 			if(flag_uart5_rev == 1)
           {
              ServoDataParse(uart5_buf);
@@ -42,18 +42,18 @@ void data_task(void *pvParameters)
 Function: The data sent by the serial port is assigned
 Input   : none
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú·¢ËÍµÄÊı¾İ½øĞĞ¸³Öµ
-Èë¿Ú²ÎÊı£ºÎŞ
-·µ»Ø  Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£å‘é€çš„æ•°æ®è¿›è¡Œèµ‹å€¼
+å…¥å£å‚æ•°ï¼šæ— 
+è¿”å›  å€¼ï¼šæ— 
 **************************************************************************/
 void data_transition(void)
 {
-	Send_Data.Sensor_Str.Frame_Header = FRAME_HEADER; //Frame_header //Ö¡Í·
-	Send_Data.Sensor_Str.Frame_Tail = FRAME_TAIL;     //Frame_tail //Ö¡Î²
+	Send_Data.Sensor_Str.Frame_Header = FRAME_HEADER; //Frame_header //å¸§å¤´
+	Send_Data.Sensor_Str.Frame_Tail = FRAME_TAIL;     //Frame_tail //å¸§å°¾
 	
 	//According to different vehicle types, different kinematics algorithms were selected to carry out the forward kinematics solution, 
 	//and the three-axis velocity was obtained from each wheel velocity
-	//¸ù¾İ²»Í¬³µĞÍÑ¡Ôñ²»Í¬ÔË¶¯Ñ§Ëã·¨½øĞĞÔË¶¯Ñ§Õı½â£¬´Ó¸÷³µÂÖËÙ¶ÈÇó³öÈıÖáËÙ¶È
+	//æ ¹æ®ä¸åŒè½¦å‹é€‰æ‹©ä¸åŒè¿åŠ¨å­¦ç®—æ³•è¿›è¡Œè¿åŠ¨å­¦æ­£è§£ï¼Œä»å„è½¦è½®é€Ÿåº¦æ±‚å‡ºä¸‰è½´é€Ÿåº¦
 	switch(Car_Mode)
 	{	
 		case Mec_Car:      
@@ -93,32 +93,32 @@ void data_transition(void)
 			break; 
 	}
 	
-	//The acceleration of the triaxial acceleration //¼ÓËÙ¶È¼ÆÈıÖá¼ÓËÙ¶È
-	Send_Data.Sensor_Str.Accelerometer.X_data= accel[1]; //The accelerometer Y-axis is converted to the ros coordinate X axis //¼ÓËÙ¶È¼ÆYÖá×ª»»µ½ROS×ø±êXÖá
-	Send_Data.Sensor_Str.Accelerometer.Y_data=-accel[0]; //The accelerometer X-axis is converted to the ros coordinate y axis //¼ÓËÙ¶È¼ÆXÖá×ª»»µ½ROS×ø±êYÖá
-	Send_Data.Sensor_Str.Accelerometer.Z_data= accel[2]; //The accelerometer Z-axis is converted to the ros coordinate Z axis //¼ÓËÙ¶È¼ÆZÖá×ª»»µ½ROS×ø±êZÖá
+	//The acceleration of the triaxial acceleration //åŠ é€Ÿåº¦è®¡ä¸‰è½´åŠ é€Ÿåº¦
+	Send_Data.Sensor_Str.Accelerometer.X_data= accel[1]; //The accelerometer Y-axis is converted to the ros coordinate X axis //åŠ é€Ÿåº¦è®¡Yè½´è½¬æ¢åˆ°ROSåæ ‡Xè½´
+	Send_Data.Sensor_Str.Accelerometer.Y_data=-accel[0]; //The accelerometer X-axis is converted to the ros coordinate y axis //åŠ é€Ÿåº¦è®¡Xè½´è½¬æ¢åˆ°ROSåæ ‡Yè½´
+	Send_Data.Sensor_Str.Accelerometer.Z_data= accel[2]; //The accelerometer Z-axis is converted to the ros coordinate Z axis //åŠ é€Ÿåº¦è®¡Zè½´è½¬æ¢åˆ°ROSåæ ‡Zè½´
 	
-	//The Angle velocity of the triaxial velocity //½ÇËÙ¶È¼ÆÈıÖá½ÇËÙ¶È
-	Send_Data.Sensor_Str.Gyroscope.X_data= gyro[1]; //The Y-axis is converted to the ros coordinate X axis //½ÇËÙ¶È¼ÆYÖá×ª»»µ½ROS×ø±êXÖá
-	Send_Data.Sensor_Str.Gyroscope.Y_data=-gyro[0]; //The X-axis is converted to the ros coordinate y axis //½ÇËÙ¶È¼ÆXÖá×ª»»µ½ROS×ø±êYÖá
+	//The Angle velocity of the triaxial velocity //è§’é€Ÿåº¦è®¡ä¸‰è½´è§’é€Ÿåº¦
+	Send_Data.Sensor_Str.Gyroscope.X_data= gyro[1]; //The Y-axis is converted to the ros coordinate X axis //è§’é€Ÿåº¦è®¡Yè½´è½¬æ¢åˆ°ROSåæ ‡Xè½´
+	Send_Data.Sensor_Str.Gyroscope.Y_data=-gyro[0]; //The X-axis is converted to the ros coordinate y axis //è§’é€Ÿåº¦è®¡Xè½´è½¬æ¢åˆ°ROSåæ ‡Yè½´
 	if(Flag_Stop==0) 
 		//If the motor control bit makes energy state, the z-axis velocity is sent normall
-	  //Èç¹ûµç»ú¿ØÖÆÎ»Ê¹ÄÜ×´Ì¬£¬ÄÇÃ´Õı³£·¢ËÍZÖá½ÇËÙ¶È
+	  //å¦‚æœç”µæœºæ§åˆ¶ä½ä½¿èƒ½çŠ¶æ€ï¼Œé‚£ä¹ˆæ­£å¸¸å‘é€Zè½´è§’é€Ÿåº¦
 		Send_Data.Sensor_Str.Gyroscope.Z_data=gyro[2];  
 	else  
 		//If the robot is static (motor control dislocation), the z-axis is 0
-    //Èç¹û»úÆ÷ÈËÊÇ¾²Ö¹µÄ£¨µç»ú¿ØÖÆÎ»Ê§ÄÜ£©£¬ÄÇÃ´·¢ËÍµÄZÖá½ÇËÙ¶ÈÎª0		
+    //å¦‚æœæœºå™¨äººæ˜¯é™æ­¢çš„ï¼ˆç”µæœºæ§åˆ¶ä½å¤±èƒ½ï¼‰ï¼Œé‚£ä¹ˆå‘é€çš„Zè½´è§’é€Ÿåº¦ä¸º0		
 		Send_Data.Sensor_Str.Gyroscope.Z_data=0;        
 	
 	//Battery voltage (this is a thousand times larger floating point number, which will be reduced by a thousand times as well as receiving the data).
-	//µç³ØµçÑ¹(ÕâÀï½«¸¡µãÊı·Å´óÒ»Ç§±¶´«Êä£¬ÏàÓ¦µÄÔÚ½ÓÊÕ¶ËÔÚ½ÓÊÕµ½Êı¾İºóÒ²»áËõĞ¡Ò»Ç§±¶)
+	//ç”µæ± ç”µå‹(è¿™é‡Œå°†æµ®ç‚¹æ•°æ”¾å¤§ä¸€åƒå€ä¼ è¾“ï¼Œç›¸åº”çš„åœ¨æ¥æ”¶ç«¯åœ¨æ¥æ”¶åˆ°æ•°æ®åä¹Ÿä¼šç¼©å°ä¸€åƒå€)
 	Send_Data.Sensor_Str.Power_Voltage = Voltage*1000; 
 	
-	Send_Data.buffer[0]=Send_Data.Sensor_Str.Frame_Header; //Frame_heade //Ö¡Í·
-    Send_Data.buffer[1]=Flag_Stop; //Car software loss marker //Ğ¡³µÈí¼şÊ§ÄÜ±êÖ¾Î»
+	Send_Data.buffer[0]=Send_Data.Sensor_Str.Frame_Header; //Frame_heade //å¸§å¤´
+    Send_Data.buffer[1]=Flag_Stop; //Car software loss marker //å°è½¦è½¯ä»¶å¤±èƒ½æ ‡å¿—ä½
 	
 	//The three-axis speed of / / car is split into two eight digit Numbers
-	//Ğ¡³µÈıÖáËÙ¶È,¸÷Öá¶¼²ğ·ÖÎªÁ½¸ö8Î»Êı¾İÔÙ·¢ËÍ
+	//å°è½¦ä¸‰è½´é€Ÿåº¦,å„è½´éƒ½æ‹†åˆ†ä¸ºä¸¤ä¸ª8ä½æ•°æ®å†å‘é€
 	Send_Data.buffer[2]=Send_Data.Sensor_Str.X_speed >>8; 
 	Send_Data.buffer[3]=Send_Data.Sensor_Str.X_speed ;    
 	Send_Data.buffer[4]=Send_Data.Sensor_Str.Y_speed>>8;  
@@ -127,7 +127,7 @@ void data_transition(void)
 	Send_Data.buffer[7]=Send_Data.Sensor_Str.Z_speed ;    
 	
 	//The acceleration of the triaxial axis of / / imu accelerometer is divided into two eight digit reams
-	//IMU¼ÓËÙ¶È¼ÆÈıÖá¼ÓËÙ¶È,¸÷Öá¶¼²ğ·ÖÎªÁ½¸ö8Î»Êı¾İÔÙ·¢ËÍ
+	//IMUåŠ é€Ÿåº¦è®¡ä¸‰è½´åŠ é€Ÿåº¦,å„è½´éƒ½æ‹†åˆ†ä¸ºä¸¤ä¸ª8ä½æ•°æ®å†å‘é€
 	Send_Data.buffer[8]=Send_Data.Sensor_Str.Accelerometer.X_data>>8; 
 	Send_Data.buffer[9]=Send_Data.Sensor_Str.Accelerometer.X_data;   
 	Send_Data.buffer[10]=Send_Data.Sensor_Str.Accelerometer.Y_data>>8;
@@ -136,7 +136,7 @@ void data_transition(void)
 	Send_Data.buffer[13]=Send_Data.Sensor_Str.Accelerometer.Z_data;
 	
 	//The axis of the triaxial velocity of the / /imu is divided into two eight digits
-	//IMU½ÇËÙ¶È¼ÆÈıÖá½ÇËÙ¶È,¸÷Öá¶¼²ğ·ÖÎªÁ½¸ö8Î»Êı¾İÔÙ·¢ËÍ
+	//IMUè§’é€Ÿåº¦è®¡ä¸‰è½´è§’é€Ÿåº¦,å„è½´éƒ½æ‹†åˆ†ä¸ºä¸¤ä¸ª8ä½æ•°æ®å†å‘é€
 	Send_Data.buffer[14]=Send_Data.Sensor_Str.Gyroscope.X_data>>8;
 	Send_Data.buffer[15]=Send_Data.Sensor_Str.Gyroscope.X_data;
 	Send_Data.buffer[16]=Send_Data.Sensor_Str.Gyroscope.Y_data>>8;
@@ -145,19 +145,19 @@ void data_transition(void)
 	Send_Data.buffer[19]=Send_Data.Sensor_Str.Gyroscope.Z_data;
 	
 	//Battery voltage, split into two 8 digit Numbers
-	//µç³ØµçÑ¹,²ğ·ÖÎªÁ½¸ö8Î»Êı¾İ·¢ËÍ
+	//ç”µæ± ç”µå‹,æ‹†åˆ†ä¸ºä¸¤ä¸ª8ä½æ•°æ®å‘é€
 	Send_Data.buffer[20]=Send_Data.Sensor_Str.Power_Voltage >>8; 
 	Send_Data.buffer[21]=Send_Data.Sensor_Str.Power_Voltage; 
-    Send_Data.buffer[22]=Check_Sum(22,1); //Êı¾İĞ£ÑéÎ»¼ÆËã£¬Ä£Ê½1ÊÇ·¢ËÍÊı¾İĞ£Ñé
-	Send_Data.buffer[23]=Send_Data.Sensor_Str.Frame_Tail;//Ö¡Î²£¨¹Ì¶¨Öµ£©
+    Send_Data.buffer[22]=Check_Sum(22,1); //æ•°æ®æ ¡éªŒä½è®¡ç®—ï¼Œæ¨¡å¼1æ˜¯å‘é€æ•°æ®æ ¡éªŒ
+	Send_Data.buffer[23]=Send_Data.Sensor_Str.Frame_Tail;//å¸§å°¾ï¼ˆå›ºå®šå€¼ï¼‰
 }
 /**************************************************************************
 Function: Serial port 1 sends data
 Input   : none
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú1·¢ËÍÊı¾İ
-Èë¿Ú²ÎÊı£ºÎŞ
-·µ»Ø  Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£1å‘é€æ•°æ®
+å…¥å£å‚æ•°ï¼šæ— 
+è¿”å›  å€¼ï¼šæ— 
 **************************************************************************/
 void USART1_SEND(void)
 {
@@ -172,9 +172,9 @@ void USART1_SEND(void)
 Function: Serial port 3 sends data
 Input   : none
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú3·¢ËÍÊı¾İ
-Èë¿Ú²ÎÊı£ºÎŞ
-·µ»Ø  Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£3å‘é€æ•°æ®
+å…¥å£å‚æ•°ï¼šæ— 
+è¿”å›  å€¼ï¼šæ— 
 **************************************************************************/
 void USART3_SEND(void)
 {
@@ -188,9 +188,9 @@ void USART3_SEND(void)
 Function: Serial port 5 sends data
 Input   : none
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú5·¢ËÍÊı¾İ
-Èë¿Ú²ÎÊı£ºÎŞ
-·µ»Ø  Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£5å‘é€æ•°æ®
+å…¥å£å‚æ•°ï¼šæ— 
+è¿”å›  å€¼ï¼šæ— 
 **************************************************************************/
 void USART5_SEND(void)
 {
@@ -204,9 +204,9 @@ void USART5_SEND(void)
 Function: CAN sends data
 Input   : none
 Output  : none
-º¯Êı¹¦ÄÜ£ºCAN·¢ËÍÊı¾İ
-Èë¿Ú²ÎÊı£ºÎŞ
-·µ »Ø Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šCANå‘é€æ•°æ®
+å…¥å£å‚æ•°ï¼šæ— 
+è¿” å› å€¼ï¼šæ— 
 **************************************************************************/
 void CAN_SEND(void) 
 {
@@ -234,9 +234,9 @@ void CAN_SEND(void)
 Function: Serial port 1 initialization
 Input   : none
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú1³õÊ¼»¯
-Èë¿Ú²ÎÊı£ºÎŞ
-·µ »Ø Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£1åˆå§‹åŒ–
+å…¥å£å‚æ•°ï¼šæ— 
+è¿” å› å€¼ï¼šæ— 
 **************************************************************************/
 void uart1_init(u32 bound)
 {  	 
@@ -244,50 +244,50 @@ void uart1_init(u32 bound)
 	USART_InitTypeDef USART_InitStructure;
 	NVIC_InitTypeDef NVIC_InitStructure;
 	
-	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOA, ENABLE);	 //Enable the gpio clock //Ê¹ÄÜGPIOÊ±ÖÓ
-	RCC_APB2PeriphClockCmd(RCC_APB2Periph_USART1, ENABLE); //Enable the Usart clock //Ê¹ÄÜUSARTÊ±ÖÓ
+	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOA, ENABLE);	 //Enable the gpio clock //ä½¿èƒ½GPIOæ—¶é’Ÿ
+	RCC_APB2PeriphClockCmd(RCC_APB2Periph_USART1, ENABLE); //Enable the Usart clock //ä½¿èƒ½USARTæ—¶é’Ÿ
 
 	GPIO_PinAFConfig(GPIOA,GPIO_PinSource9,GPIO_AF_USART1);	
 	GPIO_PinAFConfig(GPIOA,GPIO_PinSource10 ,GPIO_AF_USART1);	 
 	
 	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_9|GPIO_Pin_10;
-	GPIO_InitStructure.GPIO_Mode=GPIO_Mode_AF;            //Êä³öÄ£Ê½
-	GPIO_InitStructure.GPIO_OType=GPIO_OType_PP;          //ÍÆÍìÊä³ö
-	GPIO_InitStructure.GPIO_Speed=GPIO_Speed_50MHz;       //¸ßËÙ50MHZ
-	GPIO_InitStructure.GPIO_PuPd=GPIO_PuPd_UP;            //ÉÏÀ­
-	GPIO_Init(GPIOA, &GPIO_InitStructure);  		          //³õÊ¼»¯
+	GPIO_InitStructure.GPIO_Mode=GPIO_Mode_AF;            //è¾“å‡ºæ¨¡å¼
+	GPIO_InitStructure.GPIO_OType=GPIO_OType_PP;          //æ¨æŒ½è¾“å‡º
+	GPIO_InitStructure.GPIO_Speed=GPIO_Speed_50MHz;       //é«˜é€Ÿ50MHZ
+	GPIO_InitStructure.GPIO_PuPd=GPIO_PuPd_UP;            //ä¸Šæ‹‰
+	GPIO_Init(GPIOA, &GPIO_InitStructure);  		          //åˆå§‹åŒ–
 	
-  //UsartNVIC configuration //UsartNVICÅäÖÃ
+  //UsartNVIC configuration //UsartNVICé…ç½®
 	NVIC_InitStructure.NVIC_IRQChannel = USART1_IRQn;
-	//Preempt priority //ÇÀÕ¼ÓÅÏÈ¼¶
+	//Preempt priority //æŠ¢å ä¼˜å…ˆçº§
 	NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority=1 ;
-	//Subpriority //×ÓÓÅÏÈ¼¶
+	//Subpriority //å­ä¼˜å…ˆçº§
 	NVIC_InitStructure.NVIC_IRQChannelSubPriority = 0;		
-	//Enable the IRQ channel //IRQÍ¨µÀÊ¹ÄÜ
+	//Enable the IRQ channel //IRQé€šé“ä½¿èƒ½
 	NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE;	
   //Initialize the VIC register with the specified parameters 
-	//¸ù¾İÖ¸¶¨µÄ²ÎÊı³õÊ¼»¯VIC¼Ä´æÆ÷	
+	//æ ¹æ®æŒ‡å®šçš„å‚æ•°åˆå§‹åŒ–VICå¯„å­˜å™¨	
 	NVIC_Init(&NVIC_InitStructure);	
 	
-  //USART Initialization Settings ³õÊ¼»¯ÉèÖÃ
-	USART_InitStructure.USART_BaudRate = bound; //Port rate //´®¿Ú²¨ÌØÂÊ
-	USART_InitStructure.USART_WordLength = USART_WordLength_8b; //The word length is 8 bit data format //×Ö³¤Îª8Î»Êı¾İ¸ñÊ½
-	USART_InitStructure.USART_StopBits = USART_StopBits_1; //A stop bit //Ò»¸öÍ£Ö¹Î»
-	USART_InitStructure.USART_Parity = USART_Parity_No; //Prosaic parity bits //ÎŞÆæÅ¼Ğ£ÑéÎ»
-	USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None; //No hardware data flow control //ÎŞÓ²¼şÊı¾İÁ÷¿ØÖÆ
-	USART_InitStructure.USART_Mode = USART_Mode_Rx | USART_Mode_Tx;	//Sending and receiving mode //ÊÕ·¢Ä£Ê½
-	USART_Init(USART1, &USART_InitStructure); //Initialize serial port 1 //³õÊ¼»¯´®¿Ú1
+  //USART Initialization Settings åˆå§‹åŒ–è®¾ç½®
+	USART_InitStructure.USART_BaudRate = bound; //Port rate //ä¸²å£æ³¢ç‰¹ç‡
+	USART_InitStructure.USART_WordLength = USART_WordLength_8b; //The word length is 8 bit data format //å­—é•¿ä¸º8ä½æ•°æ®æ ¼å¼
+	USART_InitStructure.USART_StopBits = USART_StopBits_1; //A stop bit //ä¸€ä¸ªåœæ­¢ä½
+	USART_InitStructure.USART_Parity = USART_Parity_No; //Prosaic parity bits //æ— å¥‡å¶æ ¡éªŒä½
+	USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None; //No hardware data flow control //æ— ç¡¬ä»¶æ•°æ®æµæ§åˆ¶
+	USART_InitStructure.USART_Mode = USART_Mode_Rx | USART_Mode_Tx;	//Sending and receiving mode //æ”¶å‘æ¨¡å¼
+	USART_Init(USART1, &USART_InitStructure); //Initialize serial port 1 //åˆå§‹åŒ–ä¸²å£1
 	
-	USART_ITConfig(USART1, USART_IT_RXNE, ENABLE); //Open the serial port to accept interrupts //¿ªÆô´®¿Ú½ÓÊÜÖĞ¶Ï
-	USART_Cmd(USART1, ENABLE);                     //Enable serial port 1 //Ê¹ÄÜ´®¿Ú1
+	USART_ITConfig(USART1, USART_IT_RXNE, ENABLE); //Open the serial port to accept interrupts //å¼€å¯ä¸²å£æ¥å—ä¸­æ–­
+	USART_Cmd(USART1, ENABLE);                     //Enable serial port 1 //ä½¿èƒ½ä¸²å£1
 }
 /**************************************************************************
 Function: Serial port 2 initialization
 Input   : none
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú2³õÊ¼»¯
-Èë¿Ú²ÎÊı£ºÎŞ
-·µ»Ø  Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£2åˆå§‹åŒ–
+å…¥å£å‚æ•°ï¼šæ— 
+è¿”å›  å€¼ï¼šæ— 
 **************************************************************************/
 void uart2_init(u32 bound)
 {  	 
@@ -295,50 +295,50 @@ void uart2_init(u32 bound)
 	USART_InitTypeDef USART_InitStructure;
 	NVIC_InitTypeDef NVIC_InitStructure;
 
-	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOD, ENABLE);	 //Enable the gpio clock  //Ê¹ÄÜGPIOÊ±ÖÓ
-	RCC_APB1PeriphClockCmd(RCC_APB1Periph_USART2, ENABLE); //Enable the Usart clock //Ê¹ÄÜUSARTÊ±ÖÓ
+	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOD, ENABLE);	 //Enable the gpio clock  //ä½¿èƒ½GPIOæ—¶é’Ÿ
+	RCC_APB1PeriphClockCmd(RCC_APB1Periph_USART2, ENABLE); //Enable the Usart clock //ä½¿èƒ½USARTæ—¶é’Ÿ
 	
 	GPIO_PinAFConfig(GPIOD,GPIO_PinSource5,GPIO_AF_USART2);	
 	GPIO_PinAFConfig(GPIOD,GPIO_PinSource6 ,GPIO_AF_USART2);	 
 	
 	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_5|GPIO_Pin_6;
-	GPIO_InitStructure.GPIO_Mode=GPIO_Mode_AF;            //Êä³öÄ£Ê½
-	GPIO_InitStructure.GPIO_OType=GPIO_OType_PP;          //ÍÆÍìÊä³ö
-	GPIO_InitStructure.GPIO_Speed=GPIO_Speed_50MHz;       //¸ßËÙ50MHZ
-	GPIO_InitStructure.GPIO_PuPd=GPIO_PuPd_UP;            //ÉÏÀ­
-	GPIO_Init(GPIOD, &GPIO_InitStructure);  		          //³õÊ¼»¯
+	GPIO_InitStructure.GPIO_Mode=GPIO_Mode_AF;            //è¾“å‡ºæ¨¡å¼
+	GPIO_InitStructure.GPIO_OType=GPIO_OType_PP;          //æ¨æŒ½è¾“å‡º
+	GPIO_InitStructure.GPIO_Speed=GPIO_Speed_50MHz;       //é«˜é€Ÿ50MHZ
+	GPIO_InitStructure.GPIO_PuPd=GPIO_PuPd_UP;            //ä¸Šæ‹‰
+	GPIO_Init(GPIOD, &GPIO_InitStructure);  		          //åˆå§‹åŒ–
 	
-	//UsartNVIC configuration //UsartNVICÅäÖÃ
+	//UsartNVIC configuration //UsartNVICé…ç½®
 	NVIC_InitStructure.NVIC_IRQChannel = USART2_IRQn;
-	//Preempt priority //ÇÀÕ¼ÓÅÏÈ¼¶
+	//Preempt priority //æŠ¢å ä¼˜å…ˆçº§
 	NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority=1 ;
-	//Subpriority //×ÓÓÅÏÈ¼¶
+	//Subpriority //å­ä¼˜å…ˆçº§
 	NVIC_InitStructure.NVIC_IRQChannelSubPriority = 0;	
-  //Enable the IRQ channel //IRQÍ¨µÀÊ¹ÄÜ	
+  //Enable the IRQ channel //IRQé€šé“ä½¿èƒ½	
 	NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE;
   //Initialize the VIC register with the specified parameters 
-	//¸ù¾İÖ¸¶¨µÄ²ÎÊı³õÊ¼»¯VIC¼Ä´æÆ÷		
+	//æ ¹æ®æŒ‡å®šçš„å‚æ•°åˆå§‹åŒ–VICå¯„å­˜å™¨		
 	NVIC_Init(&NVIC_InitStructure);	
 	
-	//USART Initialization Settings ³õÊ¼»¯ÉèÖÃ
-	USART_InitStructure.USART_BaudRate = bound; //Port rate //´®¿Ú²¨ÌØÂÊ
-	USART_InitStructure.USART_WordLength = USART_WordLength_8b; //The word length is 8 bit data format //×Ö³¤Îª8Î»Êı¾İ¸ñÊ½
-	USART_InitStructure.USART_StopBits = USART_StopBits_1; //A stop bit //Ò»¸öÍ£Ö¹
-	USART_InitStructure.USART_Parity = USART_Parity_No; //Prosaic parity bits //ÎŞÆæÅ¼Ğ£ÑéÎ»
-	USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None; //No hardware data flow control //ÎŞÓ²¼şÊı¾İÁ÷¿ØÖÆ
-	USART_InitStructure.USART_Mode = USART_Mode_Rx | USART_Mode_Tx;	//Sending and receiving mode //ÊÕ·¢Ä£Ê½
-	USART_Init(USART2, &USART_InitStructure);      //Initialize serial port 2 //³õÊ¼»¯´®¿Ú2
+	//USART Initialization Settings åˆå§‹åŒ–è®¾ç½®
+	USART_InitStructure.USART_BaudRate = bound; //Port rate //ä¸²å£æ³¢ç‰¹ç‡
+	USART_InitStructure.USART_WordLength = USART_WordLength_8b; //The word length is 8 bit data format //å­—é•¿ä¸º8ä½æ•°æ®æ ¼å¼
+	USART_InitStructure.USART_StopBits = USART_StopBits_1; //A stop bit //ä¸€ä¸ªåœæ­¢
+	USART_InitStructure.USART_Parity = USART_Parity_No; //Prosaic parity bits //æ— å¥‡å¶æ ¡éªŒä½
+	USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None; //No hardware data flow control //æ— ç¡¬ä»¶æ•°æ®æµæ§åˆ¶
+	USART_InitStructure.USART_Mode = USART_Mode_Rx | USART_Mode_Tx;	//Sending and receiving mode //æ”¶å‘æ¨¡å¼
+	USART_Init(USART2, &USART_InitStructure);      //Initialize serial port 2 //åˆå§‹åŒ–ä¸²å£2
 	
-	USART_ITConfig(USART2, USART_IT_RXNE, ENABLE); //Open the serial port to accept interrupts //¿ªÆô´®¿Ú½ÓÊÜÖĞ¶Ï
-	USART_Cmd(USART2, ENABLE);                     //Enable serial port 2 //Ê¹ÄÜ´®¿Ú2 
+	USART_ITConfig(USART2, USART_IT_RXNE, ENABLE); //Open the serial port to accept interrupts //å¼€å¯ä¸²å£æ¥å—ä¸­æ–­
+	USART_Cmd(USART2, ENABLE);                     //Enable serial port 2 //ä½¿èƒ½ä¸²å£2 
 }
 /**************************************************************************
 Function: Serial port 3 initialization
 Input   : none
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú3³õÊ¼»¯
-Èë¿Ú²ÎÊı£ºÎŞ
-·µ»Ø  Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£3åˆå§‹åŒ–
+å…¥å£å‚æ•°ï¼šæ— 
+è¿”å›  å€¼ï¼šæ— 
 **************************************************************************/
 void uart3_init(u32 bound)
 {  	 
@@ -346,42 +346,42 @@ void uart3_init(u32 bound)
 	USART_InitTypeDef USART_InitStructure;
 	NVIC_InitTypeDef NVIC_InitStructure;
 	
-	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOD, ENABLE);	 //Enable the gpio clock  //Ê¹ÄÜGPIOÊ±ÖÓ
-  RCC_APB1PeriphClockCmd(RCC_APB1Periph_USART3, ENABLE); //Enable the Usart clock //Ê¹ÄÜUSARTÊ±ÖÓ
+	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOD, ENABLE);	 //Enable the gpio clock  //ä½¿èƒ½GPIOæ—¶é’Ÿ
+  RCC_APB1PeriphClockCmd(RCC_APB1Periph_USART3, ENABLE); //Enable the Usart clock //ä½¿èƒ½USARTæ—¶é’Ÿ
 	
 	GPIO_PinAFConfig(GPIOD,GPIO_PinSource8,GPIO_AF_USART3);	
 	GPIO_PinAFConfig(GPIOD,GPIO_PinSource9,GPIO_AF_USART3);	 
 	
 	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_8|GPIO_Pin_9;
-	GPIO_InitStructure.GPIO_Mode=GPIO_Mode_AF;            //Êä³öÄ£Ê½
-	GPIO_InitStructure.GPIO_OType=GPIO_OType_PP;          //ÍÆÍìÊä³ö
-	GPIO_InitStructure.GPIO_Speed=GPIO_Speed_50MHz;       //¸ßËÙ50MHZ
-	GPIO_InitStructure.GPIO_PuPd=GPIO_PuPd_UP;            //ÉÏÀ­
-	GPIO_Init(GPIOD, &GPIO_InitStructure);  		          //³õÊ¼»¯
+	GPIO_InitStructure.GPIO_Mode=GPIO_Mode_AF;            //è¾“å‡ºæ¨¡å¼
+	GPIO_InitStructure.GPIO_OType=GPIO_OType_PP;          //æ¨æŒ½è¾“å‡º
+	GPIO_InitStructure.GPIO_Speed=GPIO_Speed_50MHz;       //é«˜é€Ÿ50MHZ
+	GPIO_InitStructure.GPIO_PuPd=GPIO_PuPd_UP;            //ä¸Šæ‹‰
+	GPIO_Init(GPIOD, &GPIO_InitStructure);  		          //åˆå§‹åŒ–
 	
-  //UsartNVIC configuration //UsartNVICÅäÖÃ
+  //UsartNVIC configuration //UsartNVICé…ç½®
   NVIC_InitStructure.NVIC_IRQChannel = USART3_IRQn;
-	//Preempt priority //ÇÀÕ¼ÓÅÏÈ¼¶
+	//Preempt priority //æŠ¢å ä¼˜å…ˆçº§
 	NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority=2 ;
-	//Preempt priority //ÇÀÕ¼ÓÅÏÈ¼¶
+	//Preempt priority //æŠ¢å ä¼˜å…ˆçº§
 	NVIC_InitStructure.NVIC_IRQChannelSubPriority = 0;		
-	//Enable the IRQ channel //IRQÍ¨µÀÊ¹ÄÜ	
+	//Enable the IRQ channel //IRQé€šé“ä½¿èƒ½	
 	NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE;	
   //Initialize the VIC register with the specified parameters 
-	//¸ù¾İÖ¸¶¨µÄ²ÎÊı³õÊ¼»¯VIC¼Ä´æÆ÷		
+	//æ ¹æ®æŒ‡å®šçš„å‚æ•°åˆå§‹åŒ–VICå¯„å­˜å™¨		
 	NVIC_Init(&NVIC_InitStructure);
 	
-  //USART Initialization Settings ³õÊ¼»¯ÉèÖÃ
-	USART_InitStructure.USART_BaudRate = bound; //Port rate //´®¿Ú²¨ÌØÂÊ
-	USART_InitStructure.USART_WordLength = USART_WordLength_8b; //The word length is 8 bit data format //×Ö³¤Îª8Î»Êı¾İ¸ñÊ½
-	USART_InitStructure.USART_StopBits = USART_StopBits_1; //A stop bit //Ò»¸öÍ£Ö¹
-	USART_InitStructure.USART_Parity = USART_Parity_No; //Prosaic parity bits //ÎŞÆæÅ¼Ğ£ÑéÎ»
-	USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None; //No hardware data flow control //ÎŞÓ²¼şÊı¾İÁ÷¿ØÖÆ
-	USART_InitStructure.USART_Mode = USART_Mode_Rx | USART_Mode_Tx;	//Sending and receiving mode //ÊÕ·¢Ä£Ê½
-  USART_Init(USART3, &USART_InitStructure);      //Initialize serial port 3 //³õÊ¼»¯´®¿Ú3
+  //USART Initialization Settings åˆå§‹åŒ–è®¾ç½®
+	USART_InitStructure.USART_BaudRate = bound; //Port rate //ä¸²å£æ³¢ç‰¹ç‡
+	USART_InitStructure.USART_WordLength = USART_WordLength_8b; //The word length is 8 bit data format //å­—é•¿ä¸º8ä½æ•°æ®æ ¼å¼
+	USART_InitStructure.USART_StopBits = USART_StopBits_1; //A stop bit //ä¸€ä¸ªåœæ­¢
+	USART_InitStructure.USART_Parity = USART_Parity_No; //Prosaic parity bits //æ— å¥‡å¶æ ¡éªŒä½
+	USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None; //No hardware data flow control //æ— ç¡¬ä»¶æ•°æ®æµæ§åˆ¶
+	USART_InitStructure.USART_Mode = USART_Mode_Rx | USART_Mode_Tx;	//Sending and receiving mode //æ”¶å‘æ¨¡å¼
+  USART_Init(USART3, &USART_InitStructure);      //Initialize serial port 3 //åˆå§‹åŒ–ä¸²å£3
 	
-  USART_ITConfig(USART3, USART_IT_RXNE, ENABLE); //Open the serial port to accept interrupts //¿ªÆô´®¿Ú½ÓÊÜÖĞ¶Ï
-  USART_Cmd(USART3, ENABLE);                     //Enable serial port 3 //Ê¹ÄÜ´®¿Ú3 
+  USART_ITConfig(USART3, USART_IT_RXNE, ENABLE); //Open the serial port to accept interrupts //å¼€å¯ä¸²å£æ¥å—ä¸­æ–­
+  USART_Cmd(USART3, ENABLE);                     //Enable serial port 3 //ä½¿èƒ½ä¸²å£3 
 }
 
 
@@ -389,9 +389,9 @@ void uart3_init(u32 bound)
 Function: Serial port 4 initialization
 Input   : none
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú5³õÊ¼»¯
-Èë¿Ú²ÎÊı£ºÎŞ
-·µ»Ø  Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£5åˆå§‹åŒ–
+å…¥å£å‚æ•°ï¼šæ— 
+è¿”å›  å€¼ï¼šæ— 
 **************************************************************************/
 void uart4_init(u32 bound)
 {  	 
@@ -400,40 +400,40 @@ void uart4_init(u32 bound)
 	NVIC_InitTypeDef NVIC_InitStructure;
 	
 	//PC10 TX PC11 RX
-	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOC, ENABLE);	 //Enable the gpio clock  //Ê¹ÄÜGPIOÊ±ÖÓ
-    RCC_APB1PeriphClockCmd(RCC_APB1Periph_UART5, ENABLE); //Enable the Usart clock //Ê¹ÄÜUSARTÊ±ÖÓ
+	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOC, ENABLE);	 //Enable the gpio clock  //ä½¿èƒ½GPIOæ—¶é’Ÿ
+    RCC_APB1PeriphClockCmd(RCC_APB1Periph_UART5, ENABLE); //Enable the Usart clock //ä½¿èƒ½USARTæ—¶é’Ÿ
 	GPIO_PinAFConfig(GPIOC,GPIO_PinSource10 | GPIO_PinSource11,GPIO_AF_UART4);	
 	
 	
 	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_10 | GPIO_Pin_11;
-	GPIO_InitStructure.GPIO_Mode=GPIO_Mode_AF;            //Êä³öÄ£Ê½
-	GPIO_InitStructure.GPIO_OType=GPIO_OType_PP;          //ÍÆÍìÊä³ö
-	GPIO_InitStructure.GPIO_Speed=GPIO_Speed_50MHz;       //¸ßËÙ50MHZ
-	GPIO_InitStructure.GPIO_PuPd=GPIO_PuPd_UP;            //ÉÏÀ­
-	GPIO_Init(GPIOC, &GPIO_InitStructure);  		          //³õÊ¼»¯
+	GPIO_InitStructure.GPIO_Mode=GPIO_Mode_AF;            //è¾“å‡ºæ¨¡å¼
+	GPIO_InitStructure.GPIO_OType=GPIO_OType_PP;          //æ¨æŒ½è¾“å‡º
+	GPIO_InitStructure.GPIO_Speed=GPIO_Speed_50MHz;       //é«˜é€Ÿ50MHZ
+	GPIO_InitStructure.GPIO_PuPd=GPIO_PuPd_UP;            //ä¸Šæ‹‰
+	GPIO_Init(GPIOC, &GPIO_InitStructure);  		          //åˆå§‹åŒ–
 
-	//³õÊ¼»¯
-    //UsartNVIC configuration //UsartNVICÅäÖÃ
+	//åˆå§‹åŒ–
+    //UsartNVIC configuration //UsartNVICé…ç½®
     NVIC_InitStructure.NVIC_IRQChannel = UART4_IRQn;
-	//Preempt priority //ÇÀÕ¼ÓÅÏÈ¼¶
+	//Preempt priority //æŠ¢å ä¼˜å…ˆçº§
 	NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority=2 ;
-	//Preempt priority //ÇÀÕ¼ÓÅÏÈ¼¶
+	//Preempt priority //æŠ¢å ä¼˜å…ˆçº§
 	NVIC_InitStructure.NVIC_IRQChannelSubPriority = 1;		
-	//Enable the IRQ channel //IRQÍ¨µÀÊ¹ÄÜ	
+	//Enable the IRQ channel //IRQé€šé“ä½¿èƒ½	
 	NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE;	
     //Initialize the VIC register with the specified parameters 
-	//¸ù¾İÖ¸¶¨µÄ²ÎÊı³õÊ¼»¯VIC¼Ä´æÆ÷		
+	//æ ¹æ®æŒ‡å®šçš„å‚æ•°åˆå§‹åŒ–VICå¯„å­˜å™¨		
 	NVIC_Init(&NVIC_InitStructure);
-    //USART Initialization Settings ³õÊ¼»¯ÉèÖÃ
-	USART_InitStructure.USART_BaudRate = bound; //Port rate //´®¿Ú²¨ÌØÂÊ
-	USART_InitStructure.USART_WordLength = USART_WordLength_8b; //The word length is 8 bit data format //×Ö³¤Îª8Î»Êı¾İ¸ñÊ½
-	USART_InitStructure.USART_StopBits = USART_StopBits_1; //A stop bit //Ò»¸öÍ£Ö¹
-	USART_InitStructure.USART_Parity = USART_Parity_No; //Prosaic parity bits //ÎŞÆæÅ¼Ğ£ÑéÎ»
-	USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None; //No hardware data flow control //ÎŞÓ²¼şÊı¾İÁ÷¿ØÖÆ
-	USART_InitStructure.USART_Mode = USART_Mode_Rx | USART_Mode_Tx;	//Sending and receiving mode //ÊÕ·¢Ä£Ê½
-    USART_Init(UART4, &USART_InitStructure);      //Initialize serial port 5 //³õÊ¼»¯´®¿Ú5
-    USART_ITConfig(UART4, USART_IT_RXNE, ENABLE); //Open the serial port to accept interrupts //¿ªÆô´®¿Ú½ÓÊÜÖĞ¶Ï
-    USART_Cmd(UART4, ENABLE);                     //Enable serial port 5 //Ê¹ÄÜ´®¿Ú5
+    //USART Initialization Settings åˆå§‹åŒ–è®¾ç½®
+	USART_InitStructure.USART_BaudRate = bound; //Port rate //ä¸²å£æ³¢ç‰¹ç‡
+	USART_InitStructure.USART_WordLength = USART_WordLength_8b; //The word length is 8 bit data format //å­—é•¿ä¸º8ä½æ•°æ®æ ¼å¼
+	USART_InitStructure.USART_StopBits = USART_StopBits_1; //A stop bit //ä¸€ä¸ªåœæ­¢
+	USART_InitStructure.USART_Parity = USART_Parity_No; //Prosaic parity bits //æ— å¥‡å¶æ ¡éªŒä½
+	USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None; //No hardware data flow control //æ— ç¡¬ä»¶æ•°æ®æµæ§åˆ¶
+	USART_InitStructure.USART_Mode = USART_Mode_Rx | USART_Mode_Tx;	//Sending and receiving mode //æ”¶å‘æ¨¡å¼
+    USART_Init(UART4, &USART_InitStructure);      //Initialize serial port 5 //åˆå§‹åŒ–ä¸²å£5
+    USART_ITConfig(UART4, USART_IT_RXNE, ENABLE); //Open the serial port to accept interrupts //å¼€å¯ä¸²å£æ¥å—ä¸­æ–­
+    USART_Cmd(UART4, ENABLE);                     //Enable serial port 5 //ä½¿èƒ½ä¸²å£5
 }
 
 
@@ -443,22 +443,22 @@ void uart4_init(u32 bound)
 Function: Serial port 5 initialization
 Input   : none
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú5³õÊ¼»¯
-Èë¿Ú²ÎÊı£ºÎŞ
-·µ»Ø  Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£5åˆå§‹åŒ–
+å…¥å£å‚æ•°ï¼šæ— 
+è¿”å›  å€¼ï¼šæ— 
 **************************************************************************/
 
 
 void uart5_en_gpio_init(void)
 {
    GPIO_InitTypeDef  GPIO_InitStructure;
-   RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOD, ENABLE);//Ê¹ÄÜGPIOBÊ±ÖÓ
-   GPIO_InitStructure.GPIO_Pin =  GPIO_Pin_4 | GPIO_Pin_7;//LED¶ÔÓ¦IO¿Ú
-   GPIO_InitStructure.GPIO_Mode = GPIO_Mode_OUT;//ÆÕÍ¨Êä³öÄ£Ê½
-   GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;//ÍÆÍìÊä³ö
+   RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOD, ENABLE);//ä½¿èƒ½GPIOBæ—¶é’Ÿ
+   GPIO_InitStructure.GPIO_Pin =  GPIO_Pin_4 | GPIO_Pin_7;//LEDå¯¹åº”IOå£
+   GPIO_InitStructure.GPIO_Mode = GPIO_Mode_OUT;//æ™®é€šè¾“å‡ºæ¨¡å¼
+   GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;//æ¨æŒ½è¾“å‡º
    GPIO_InitStructure.GPIO_Speed = GPIO_Speed_100MHz;//100MHz
-   GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_UP;//ÉÏÀ­
-   GPIO_Init(GPIOD, &GPIO_InitStructure);//³õÊ¼»¯GPIO
+   GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_UP;//ä¸Šæ‹‰
+   GPIO_Init(GPIOD, &GPIO_InitStructure);//åˆå§‹åŒ–GPIO
    GPIO_ResetBits(GPIOD,GPIO_Pin_4 | GPIO_Pin_7);
 
 }
@@ -472,99 +472,99 @@ void uart5_init(u32 bound)
 	NVIC_InitTypeDef NVIC_InitStructure;
 	
 	//PC12 TX
-	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOC, ENABLE);	 //Enable the gpio clock  //Ê¹ÄÜGPIOÊ±ÖÓ
+	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOC, ENABLE);	 //Enable the gpio clock  //ä½¿èƒ½GPIOæ—¶é’Ÿ
 		//PD2 RX
-	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOD, ENABLE);	 //Enable the gpio clock  //Ê¹ÄÜGPIOÊ±ÖÓ
-    RCC_APB1PeriphClockCmd(RCC_APB1Periph_UART5, ENABLE); //Enable the Usart clock //Ê¹ÄÜUSARTÊ±ÖÓ
+	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOD, ENABLE);	 //Enable the gpio clock  //ä½¿èƒ½GPIOæ—¶é’Ÿ
+    RCC_APB1PeriphClockCmd(RCC_APB1Periph_UART5, ENABLE); //Enable the Usart clock //ä½¿èƒ½USARTæ—¶é’Ÿ
 
 	GPIO_PinAFConfig(GPIOC,GPIO_PinSource12,GPIO_AF_UART5);	
 	GPIO_PinAFConfig(GPIOD,GPIO_PinSource2 ,GPIO_AF_UART5);	 
 	
 	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_12;
-	GPIO_InitStructure.GPIO_Mode=GPIO_Mode_AF;            //Êä³öÄ£Ê½
-	GPIO_InitStructure.GPIO_OType=GPIO_OType_PP;          //ÍÆÍìÊä³ö
-	GPIO_InitStructure.GPIO_Speed=GPIO_Speed_50MHz;       //¸ßËÙ50MHZ
-	GPIO_InitStructure.GPIO_PuPd=GPIO_PuPd_UP;            //ÉÏÀ­
-	GPIO_Init(GPIOC, &GPIO_InitStructure);  		          //³õÊ¼»¯
+	GPIO_InitStructure.GPIO_Mode=GPIO_Mode_AF;            //è¾“å‡ºæ¨¡å¼
+	GPIO_InitStructure.GPIO_OType=GPIO_OType_PP;          //æ¨æŒ½è¾“å‡º
+	GPIO_InitStructure.GPIO_Speed=GPIO_Speed_50MHz;       //é«˜é€Ÿ50MHZ
+	GPIO_InitStructure.GPIO_PuPd=GPIO_PuPd_UP;            //ä¸Šæ‹‰
+	GPIO_Init(GPIOC, &GPIO_InitStructure);  		          //åˆå§‹åŒ–
 
 	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_2;
-	GPIO_InitStructure.GPIO_Mode=GPIO_Mode_AF;            //Êä³öÄ£Ê½
-	GPIO_InitStructure.GPIO_OType=GPIO_OType_PP;          //ÍÆÍìÊä³ö
-	GPIO_InitStructure.GPIO_Speed=GPIO_Speed_50MHz;       //¸ßËÙ50MHZ
-	GPIO_InitStructure.GPIO_PuPd=GPIO_PuPd_UP;            //ÉÏÀ­
-	GPIO_Init(GPIOD, &GPIO_InitStructure);  		      //³õÊ¼»¯
+	GPIO_InitStructure.GPIO_Mode=GPIO_Mode_AF;            //è¾“å‡ºæ¨¡å¼
+	GPIO_InitStructure.GPIO_OType=GPIO_OType_PP;          //æ¨æŒ½è¾“å‡º
+	GPIO_InitStructure.GPIO_Speed=GPIO_Speed_50MHz;       //é«˜é€Ÿ50MHZ
+	GPIO_InitStructure.GPIO_PuPd=GPIO_PuPd_UP;            //ä¸Šæ‹‰
+	GPIO_Init(GPIOD, &GPIO_InitStructure);  		      //åˆå§‹åŒ–
 	
-    //UsartNVIC configuration //UsartNVICÅäÖÃ
+    //UsartNVIC configuration //UsartNVICé…ç½®
     NVIC_InitStructure.NVIC_IRQChannel = UART5_IRQn;
-	//Preempt priority //ÇÀÕ¼ÓÅÏÈ¼¶
+	//Preempt priority //æŠ¢å ä¼˜å…ˆçº§
 	NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority=2 ;
-	//Preempt priority //ÇÀÕ¼ÓÅÏÈ¼¶
+	//Preempt priority //æŠ¢å ä¼˜å…ˆçº§
 	NVIC_InitStructure.NVIC_IRQChannelSubPriority = 2;		
-	//Enable the IRQ channel //IRQÍ¨µÀÊ¹ÄÜ	
+	//Enable the IRQ channel //IRQé€šé“ä½¿èƒ½	
 	NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE;	
   //Initialize the VIC register with the specified parameters 
-	//¸ù¾İÖ¸¶¨µÄ²ÎÊı³õÊ¼»¯VIC¼Ä´æÆ÷		
+	//æ ¹æ®æŒ‡å®šçš„å‚æ•°åˆå§‹åŒ–VICå¯„å­˜å™¨		
 	NVIC_Init(&NVIC_InitStructure);
 	
-    //USART Initialization Settings ³õÊ¼»¯ÉèÖÃ
-	USART_InitStructure.USART_BaudRate = bound; //Port rate //´®¿Ú²¨ÌØÂÊ
-	USART_InitStructure.USART_WordLength = USART_WordLength_8b; //The word length is 8 bit data format //×Ö³¤Îª8Î»Êı¾İ¸ñÊ½
-	USART_InitStructure.USART_StopBits = USART_StopBits_1; //A stop bit //Ò»¸öÍ£Ö¹
-	USART_InitStructure.USART_Parity = USART_Parity_No; //Prosaic parity bits //ÎŞÆæÅ¼Ğ£ÑéÎ»
-	USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None; //No hardware data flow control //ÎŞÓ²¼şÊı¾İÁ÷¿ØÖÆ
-	USART_InitStructure.USART_Mode = USART_Mode_Rx | USART_Mode_Tx;	//Sending and receiving mode //ÊÕ·¢Ä£Ê½
-    USART_Init(UART5, &USART_InitStructure);      //Initialize serial port 5 //³õÊ¼»¯´®¿Ú5
-    USART_ITConfig(UART5, USART_IT_RXNE, ENABLE); //Open the serial port to accept interrupts //¿ªÆô´®¿Ú½ÓÊÜÖĞ¶Ï
-    USART_Cmd(UART5, ENABLE);                     //Enable serial port 5 //Ê¹ÄÜ´®¿Ú5
+    //USART Initialization Settings åˆå§‹åŒ–è®¾ç½®
+	USART_InitStructure.USART_BaudRate = bound; //Port rate //ä¸²å£æ³¢ç‰¹ç‡
+	USART_InitStructure.USART_WordLength = USART_WordLength_8b; //The word length is 8 bit data format //å­—é•¿ä¸º8ä½æ•°æ®æ ¼å¼
+	USART_InitStructure.USART_StopBits = USART_StopBits_1; //A stop bit //ä¸€ä¸ªåœæ­¢
+	USART_InitStructure.USART_Parity = USART_Parity_No; //Prosaic parity bits //æ— å¥‡å¶æ ¡éªŒä½
+	USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None; //No hardware data flow control //æ— ç¡¬ä»¶æ•°æ®æµæ§åˆ¶
+	USART_InitStructure.USART_Mode = USART_Mode_Rx | USART_Mode_Tx;	//Sending and receiving mode //æ”¶å‘æ¨¡å¼
+    USART_Init(UART5, &USART_InitStructure);      //Initialize serial port 5 //åˆå§‹åŒ–ä¸²å£5
+    USART_ITConfig(UART5, USART_IT_RXNE, ENABLE); //Open the serial port to accept interrupts //å¼€å¯ä¸²å£æ¥å—ä¸­æ–­
+    USART_Cmd(UART5, ENABLE);                     //Enable serial port 5 //ä½¿èƒ½ä¸²å£5
 }
 /**************************************************************************
 Function: Serial port 1 receives interrupted
 Input   : none
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú1½ÓÊÕÖĞ¶Ï
-Èë¿Ú²ÎÊı£ºÎŞ
-·µ »Ø Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£1æ¥æ”¶ä¸­æ–­
+å…¥å£å‚æ•°ï¼šæ— 
+è¿” å› å€¼ï¼šæ— 
 **************************************************************************/
 int USART1_IRQHandler(void)
 {	
-	if(USART_GetITStatus(USART1, USART_IT_RXNE) != RESET) //Check if data is received //ÅĞ¶ÏÊÇ·ñ½ÓÊÕµ½Êı¾İ
+	if(USART_GetITStatus(USART1, USART_IT_RXNE) != RESET) //Check if data is received //åˆ¤æ–­æ˜¯å¦æ¥æ”¶åˆ°æ•°æ®
 	{
 		u8 Usart_Receive;
 		static u8 Count;
 		static u8 rxbuf[11];
 		int check=0,error=1,i;
 		
-		Usart_Receive = USART_ReceiveData(USART1); //Read the data //¶ÁÈ¡Êı¾İ
+		Usart_Receive = USART_ReceiveData(USART1); //Read the data //è¯»å–æ•°æ®
 		if(Time_count<CONTROL_DELAY)
 			// Data is not processed until 10 seconds after startup
-		  //¿ª»ú10ÃëÇ°²»´¦ÀíÊı¾İ
+		  //å¼€æœº10ç§’å‰ä¸å¤„ç†æ•°æ®
 			return 0;	
 			
 		//Fill the array with serial data
-		//´®¿ÚÊı¾İÌîÈëÊı×é
+		//ä¸²å£æ•°æ®å¡«å…¥æ•°ç»„
     rxbuf[Count]=Usart_Receive;  
 		
 		//Ensure that the first data in the array is FRAME_HEADER
-		//È·±£Êı×éµÚÒ»¸öÊı¾İÎªFRAME_HEADER
+		//ç¡®ä¿æ•°ç»„ç¬¬ä¸€ä¸ªæ•°æ®ä¸ºFRAME_HEADER
     if(Usart_Receive == FRAME_HEADER||Count>0) 
 			Count++; 
 		else 
 			Count=0;
 		
-		if (Count == 11) //Verify the length of the packet //ÑéÖ¤Êı¾İ°üµÄ³¤¶È
+		if (Count == 11) //Verify the length of the packet //éªŒè¯æ•°æ®åŒ…çš„é•¿åº¦
 		{   
-				Count=0; //Prepare for the serial port data to be refill into the array //Îª´®¿ÚÊı¾İÖØĞÂÌîÈëÊı×é×ö×¼±¸
-				if(rxbuf[10] == FRAME_TAIL) //Verify the frame tail of the packet //ÑéÖ¤Êı¾İ°üµÄÖ¡Î²
+				Count=0; //Prepare for the serial port data to be refill into the array //ä¸ºä¸²å£æ•°æ®é‡æ–°å¡«å…¥æ•°ç»„åšå‡†å¤‡
+				if(rxbuf[10] == FRAME_TAIL) //Verify the frame tail of the packet //éªŒè¯æ•°æ®åŒ…çš„å¸§å°¾
 				{			
 					for(i=0; i<9; i++)
 					{
 						//XOR bit check, used to detect data error
-						//Òì»òÎ»Ğ£Ñé£¬ÓÃÓÚ¼ì²âÊı¾İÊÇ·ñ³ö´í
+						//å¼‚æˆ–ä½æ ¡éªŒï¼Œç”¨äºæ£€æµ‹æ•°æ®æ˜¯å¦å‡ºé”™
 						check=rxbuf[i]^check; 
 					}
 					if(check==rxbuf[9]) 
 						//XOR bit check successful
-					  //Òì»òÎ»Ğ£Ñé³É¹¦
+					  //å¼‚æˆ–ä½æ ¡éªŒæˆåŠŸ
 					  error=0; 
 					
 					if(error==0)	 
@@ -573,7 +573,7 @@ int USART1_IRQHandler(void)
                        if(Usart1_ON_Flag==0)
 						{	
 							//Serial port 1 controls flag position 1, other flag position 0
-							//´®¿Ú1¿ØÖÆ±êÖ¾Î»ÖÃ1£¬ÆäËü±êÖ¾Î»ÖÃ0
+							//ä¸²å£1æ§åˆ¶æ ‡å¿—ä½ç½®1ï¼Œå…¶å®ƒæ ‡å¿—ä½ç½®0
 							//Usart_ON_Flag=1;
 							Usart1_ON_Flag=1;
 							APP_ON_Flag=0;
@@ -583,7 +583,7 @@ int USART1_IRQHandler(void)
 						}		
 		                RosCmdUpdate++;
 						//Calculate the 3-axis target velocity from the serial data, which is divided into 8-bit high and 8-bit low units mm/s
-						//´Ó´®¿ÚÊı¾İÇóÈıÖáÄ¿±êËÙ¶È£¬·Ö¸ß8Î»ºÍµÍ8Î» µ¥Î»mm/s
+						//ä»ä¸²å£æ•°æ®æ±‚ä¸‰è½´ç›®æ ‡é€Ÿåº¦ï¼Œåˆ†é«˜8ä½å’Œä½8ä½ å•ä½mm/s
 						Move_X=XYZ_Target_Speed_transition(rxbuf[3],rxbuf[4]);
 						Move_Y=XYZ_Target_Speed_transition(rxbuf[5],rxbuf[6]);
 						Vz    =XYZ_Target_Speed_transition(rxbuf[7],rxbuf[8]);
@@ -605,23 +605,23 @@ int USART1_IRQHandler(void)
 Function: Refresh the OLED screen
 Input   : none
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú2½ÓÊÕÖĞ¶Ï
-Èë¿Ú²ÎÊı£ºÎŞ
-·µ»Ø  Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£2æ¥æ”¶ä¸­æ–­
+å…¥å£å‚æ•°ï¼šæ— 
+è¿”å›  å€¼ï¼šæ— 
 **************************************************************************/
 int USART2_IRQHandler(void)
 {	
 	int Usart_Receive;
-	if(USART_GetITStatus(USART2, USART_IT_RXNE) != RESET) //Check if data is received //ÅĞ¶ÏÊÇ·ñ½ÓÊÕµ½Êı¾İ
+	if(USART_GetITStatus(USART2, USART_IT_RXNE) != RESET) //Check if data is received //åˆ¤æ–­æ˜¯å¦æ¥æ”¶åˆ°æ•°æ®
 	{		  
 		static u8 Last_Usart_Receive;
 		Usart_Receive=USART2->DR;
-		if(Deviation_Count<CONTROL_DELAY)return 0;	//Ç°ÆÚ²»½øÈëÖĞ¶Ï
-		if(Usart_Receive==0x55&&Last_Usart_Receive==0x55&&APP_ON_Flag==0)PS2_ON_Flag=0,Remote_ON_Flag=0,APP_ON_Flag=1,CAN_ON_Flag=0;  //Ê¹ÄÜ´®¿Ú¿ØÖÆ¿ª»ú10ÃëÖ®ºó°´APPµÄÇ°½ø¼ü½øÈë
+		if(Deviation_Count<CONTROL_DELAY)return 0;	//å‰æœŸä¸è¿›å…¥ä¸­æ–­
+		if(Usart_Receive==0x55&&Last_Usart_Receive==0x55&&APP_ON_Flag==0)PS2_ON_Flag=0,Remote_ON_Flag=0,APP_ON_Flag=1,CAN_ON_Flag=0;  //ä½¿èƒ½ä¸²å£æ§åˆ¶å¼€æœº10ç§’ä¹‹åæŒ‰APPçš„å‰è¿›é”®è¿›å…¥
 		Last_Usart_Receive=Usart_Receive;	
 		
-		 if(Usart_Receive==0x0E) Flag_Direction =0,Flag_Left=0,Flag_Right=1; //ÓÒ×Ô×ª
-		 else if(Usart_Receive==0x0D) Flag_Direction =0,Flag_Left=1,Flag_Right=0; //×ó×Ô×ª
+		 if(Usart_Receive==0x0E) Flag_Direction =0,Flag_Left=0,Flag_Right=1; //å³è‡ªè½¬
+		 else if(Usart_Receive==0x0D) Flag_Direction =0,Flag_Left=1,Flag_Right=0; //å·¦è‡ªè½¬
 		 else if(Usart_Receive>=0x9&&Usart_Receive<=0x0c)						
 			 {
 				Flag_Left=0,Flag_Right=0;
@@ -631,8 +631,8 @@ int USART2_IRQHandler(void)
 				else if(Usart_Receive == 0x0C) Flag_Direction = 3;
 			 }
 			else if(Usart_Receive == 0x11) Flag_Direction =0,Flag_Left=0,Flag_Right=0;
-			if(Usart_Receive==0x0F)	RC_Velocity=RC_Velocity+50; //¼ÓËÙ°´¼ü£¬100
-			if(Usart_Receive==0x10)	RC_Velocity=RC_Velocity-50; //¼õËÙ°´¼ü£¬100
+			if(Usart_Receive==0x0F)	RC_Velocity=RC_Velocity+50; //åŠ é€ŸæŒ‰é”®ï¼Œ100
+			if(Usart_Receive==0x10)	RC_Velocity=RC_Velocity-50; //å‡é€ŸæŒ‰é”®ï¼Œ100
 			if(RC_Velocity<0)   RC_Velocity=0;	 
    }
   return 0;	
@@ -641,46 +641,46 @@ int USART2_IRQHandler(void)
 Function: Serial port 3 receives interrupted
 Input   : none
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú3½ÓÊÕÖĞ¶Ï
-Èë¿Ú²ÎÊı£ºÎŞ
-·µ»Ø  Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£3æ¥æ”¶ä¸­æ–­
+å…¥å£å‚æ•°ï¼šæ— 
+è¿”å›  å€¼ï¼šæ— 
 **************************************************************************/
 int USART3_IRQHandler(void)
 {	
 	static u8 Count=0;
 	u8 Usart_Receive;
 
-	if(USART_GetITStatus(USART3, USART_IT_RXNE) != RESET) //Check if data is received //ÅĞ¶ÏÊÇ·ñ½ÓÊÕµ½Êı¾İ
+	if(USART_GetITStatus(USART3, USART_IT_RXNE) != RESET) //Check if data is received //åˆ¤æ–­æ˜¯å¦æ¥æ”¶åˆ°æ•°æ®
 	{
-		Usart_Receive = USART_ReceiveData(USART3);//Read the data //¶ÁÈ¡Êı¾İ
+		Usart_Receive = USART_ReceiveData(USART3);//Read the data //è¯»å–æ•°æ®
 		if(Time_count<CONTROL_DELAY)
 			// Data is not processed until 10 seconds after startup
-		  //¿ª»ú10ÃëÇ°²»´¦ÀíÊı¾İ
+		  //å¼€æœº10ç§’å‰ä¸å¤„ç†æ•°æ®
 		  return 0;	
 		
 		//Fill the array with serial data
-		//´®¿ÚÊı¾İÌîÈëÊı×é
+		//ä¸²å£æ•°æ®å¡«å…¥æ•°ç»„
     Receive_Data.buffer[Count]=Usart_Receive;
 		
 		// Ensure that the first data in the array is FRAME_HEADER
-		//È·±£Êı×éµÚÒ»¸öÊı¾İÎªFRAME_HEADER
+		//ç¡®ä¿æ•°ç»„ç¬¬ä¸€ä¸ªæ•°æ®ä¸ºFRAME_HEADER
 		if(Usart_Receive == FRAME_HEADER||Count>0) 
 			Count++; 
 		else 
 			Count=0;
 		
-		if (Count == 11) //Verify the length of the packet //ÑéÖ¤Êı¾İ°üµÄ³¤¶È
+		if (Count == 11) //Verify the length of the packet //éªŒè¯æ•°æ®åŒ…çš„é•¿åº¦
 		{   
-				Count=0; //Prepare for the serial port data to be refill into the array //Îª´®¿ÚÊı¾İÖØĞÂÌîÈëÊı×é×ö×¼±¸
-				if(Receive_Data.buffer[10] == FRAME_TAIL) //Verify the frame tail of the packet //ÑéÖ¤Êı¾İ°üµÄÖ¡Î²
+				Count=0; //Prepare for the serial port data to be refill into the array //ä¸ºä¸²å£æ•°æ®é‡æ–°å¡«å…¥æ•°ç»„åšå‡†å¤‡
+				if(Receive_Data.buffer[10] == FRAME_TAIL) //Verify the frame tail of the packet //éªŒè¯æ•°æ®åŒ…çš„å¸§å°¾
 				{
 					//Data exclusionary or bit check calculation, mode 0 is sent data check
-					//Êı¾İÒì»òÎ»Ğ£Ñé¼ÆËã£¬Ä£Ê½0ÊÇ·¢ËÍÊı¾İĞ£Ñé
+					//æ•°æ®å¼‚æˆ–ä½æ ¡éªŒè®¡ç®—ï¼Œæ¨¡å¼0æ˜¯å‘é€æ•°æ®æ ¡éªŒ
 					if(Receive_Data.buffer[9] ==Check_Sum(9,0))	 
 				  {	
 						float Vz;						
 						//All modes flag position 0, USART3 control mode
-                        //ËùÓĞÄ£Ê½±êÖ¾Î»ÖÃ0£¬ÎªUsart3¿ØÖÆÄ£Ê½						
+                        //æ‰€æœ‰æ¨¡å¼æ ‡å¿—ä½ç½®0ï¼Œä¸ºUsart3æ§åˆ¶æ¨¡å¼						
 						PS2_ON_Flag=0;
 					//	Remote_ON_Flag=0;
 						APP_ON_Flag=0;
@@ -689,7 +689,7 @@ int USART3_IRQHandler(void)
 						Usart5_ON_Flag=0;
 						RosCmdUpdate++;
 						//Calculate the target speed of three axis from serial data, unit m/s
-						//´Ó´®¿ÚÊı¾İÇóÈıÖáÄ¿±êËÙ¶È£¬ µ¥Î»m/s
+						//ä»ä¸²å£æ•°æ®æ±‚ä¸‰è½´ç›®æ ‡é€Ÿåº¦ï¼Œ å•ä½m/s
 						Move_X=XYZ_Target_Speed_transition(Receive_Data.buffer[3],Receive_Data.buffer[4]);
 						Move_Y=XYZ_Target_Speed_transition(Receive_Data.buffer[5],Receive_Data.buffer[6]);
 						Vz    =XYZ_Target_Speed_transition(Receive_Data.buffer[7],Receive_Data.buffer[8]);
@@ -712,16 +712,16 @@ int USART3_IRQHandler(void)
 Function: Serial port 4 receives interrupted
 Input   : none
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú4½ÓÊÕÖĞ¶Ï
-Èë¿Ú²ÎÊı£ºÎŞ
-·µ»Ø  Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£4æ¥æ”¶ä¸­æ–­
+å…¥å£å‚æ•°ï¼šæ— 
+è¿”å›  å€¼ï¼šæ— 
 **************************************************************************/
 int UART4_IRQHandler(void)
 {	
 	u8	ch;
-	if(USART_GetITStatus(UART4, USART_IT_RXNE) != RESET) //Check if data is received //ÅĞ¶ÏÊÇ·ñ½ÓÊÕµ½Êı¾İ
+	if(USART_GetITStatus(UART4, USART_IT_RXNE) != RESET) //Check if data is received //åˆ¤æ–­æ˜¯å¦æ¥æ”¶åˆ°æ•°æ®
 	{
-		ch = USART_ReceiveData(UART4);//Read the data //¶ÁÈ¡Êı¾İ
+		ch = USART_ReceiveData(UART4);//Read the data //è¯»å–æ•°æ®
 	} 
     return 0; 
 }
@@ -730,16 +730,16 @@ int UART4_IRQHandler(void)
 Function: Serial port 5 receives interrupted
 Input   : none
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú5½ÓÊÕÖĞ¶Ï
-Èë¿Ú²ÎÊı£ºÎŞ
-·µ»Ø  Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£5æ¥æ”¶ä¸­æ–­
+å…¥å£å‚æ•°ï¼šæ— 
+è¿”å›  å€¼ï¼šæ— 
 **************************************************************************/
 int UART5_IRQHandler(void)
 	{	
 		u8	ch;
-		if(USART_GetITStatus(UART5, USART_IT_RXNE) != RESET) //Check if data is received //ÅĞ¶ÏÊÇ·ñ½ÓÊÕµ½Êı¾İ
+		if(USART_GetITStatus(UART5, USART_IT_RXNE) != RESET) //Check if data is received //åˆ¤æ–­æ˜¯å¦æ¥æ”¶åˆ°æ•°æ®
 		{
-			ch = USART_ReceiveData(UART5);//Read the data //¶ÁÈ¡Êı¾İ
+			ch = USART_ReceiveData(UART5);//Read the data //è¯»å–æ•°æ®
 			if(!flag_uart5_rev)
 			  {
 				if(ch == '#')
@@ -765,9 +765,9 @@ int UART5_IRQHandler(void)
 Function: After the top 8 and low 8 figures are integrated into a short type data, the unit reduction is converted
 Input   : 8 bits high, 8 bits low
 Output  : The target velocity of the robot on the X/Y/Z axis
-º¯Êı¹¦ÄÜ£º½«ÉÏÎ»»ú·¢¹ıÀ´Ä¿±êÇ°½øËÙ¶ÈVx¡¢Ä¿±ê½ÇËÙ¶ÈVz£¬×ª»»Îª°¢¿ËÂüĞ¡³µµÄÓÒÇ°ÂÖ×ª½Ç
-Èë¿Ú²ÎÊı£ºÄ¿±êÇ°½øËÙ¶ÈVx¡¢Ä¿±ê½ÇËÙ¶ÈVz£¬µ¥Î»£ºm/s£¬rad/s
-·µ»Ø  Öµ£º°¢¿ËÂüĞ¡³µµÄÓÒÇ°ÂÖ×ª½Ç£¬µ¥Î»£ºrad
+å‡½æ•°åŠŸèƒ½ï¼šå°†ä¸Šä½æœºå‘è¿‡æ¥ç›®æ ‡å‰è¿›é€Ÿåº¦Vxã€ç›®æ ‡è§’é€Ÿåº¦Vzï¼Œè½¬æ¢ä¸ºé˜¿å…‹æ›¼å°è½¦çš„å³å‰è½®è½¬è§’
+å…¥å£å‚æ•°ï¼šç›®æ ‡å‰è¿›é€Ÿåº¦Vxã€ç›®æ ‡è§’é€Ÿåº¦Vzï¼Œå•ä½ï¼šm/sï¼Œrad/s
+è¿”å›  å€¼ï¼šé˜¿å…‹æ›¼å°è½¦çš„å³å‰è½®è½¬è§’ï¼Œå•ä½ï¼šrad
 **************************************************************************/
 float Vz_to_Akm_Angle(float Vx, float Vz)
 {
@@ -777,19 +777,19 @@ float Vz_to_Akm_Angle(float Vx, float Vz)
 	//Ackermann car needs to set minimum turning radius
 	//If the target speed requires a turn radius less than the minimum turn radius,
 	//This will greatly improve the friction force of the car, which will seriously affect the control effect
-	//°¢¿ËÂüĞ¡³µĞèÒªÉèÖÃ×îĞ¡×ªÍä°ë¾¶
-	//Èç¹ûÄ¿±êËÙ¶ÈÒªÇóµÄ×ªÍä°ë¾¶Ğ¡ÓÚ×îĞ¡×ªÍä°ë¾¶£¬
-	//»áµ¼ÖÂĞ¡³µÔË¶¯Ä¦²ÁÁ¦´ó´óÌá¸ß£¬ÑÏÖØÓ°Ïì¿ØÖÆĞ§¹û
+	//é˜¿å…‹æ›¼å°è½¦éœ€è¦è®¾ç½®æœ€å°è½¬å¼¯åŠå¾„
+	//å¦‚æœç›®æ ‡é€Ÿåº¦è¦æ±‚çš„è½¬å¼¯åŠå¾„å°äºæœ€å°è½¬å¼¯åŠå¾„ï¼Œ
+	//ä¼šå¯¼è‡´å°è½¦è¿åŠ¨æ‘©æ“¦åŠ›å¤§å¤§æé«˜ï¼Œä¸¥é‡å½±å“æ§åˆ¶æ•ˆæœ
 	Min_Turn_Radius=MINI_AKM_MIN_TURN_RADIUS;
 	
 	if(Vz!=0 && Vx!=0)
 	{
 		//If the target speed requires a turn radius less than the minimum turn radius
-		//Èç¹ûÄ¿±êËÙ¶ÈÒªÇóµÄ×ªÍä°ë¾¶Ğ¡ÓÚ×îĞ¡×ªÍä°ë¾¶
+		//å¦‚æœç›®æ ‡é€Ÿåº¦è¦æ±‚çš„è½¬å¼¯åŠå¾„å°äºæœ€å°è½¬å¼¯åŠå¾„
 		if(float_abs(Vx/Vz)<=Min_Turn_Radius)
 		{
 			//Reduce the target angular velocity and increase the turning radius to the minimum turning radius in conjunction with the forward speed
-			//½µµÍÄ¿±ê½ÇËÙ¶È£¬ÅäºÏÇ°½øËÙ¶È£¬Ìá¸ß×ªÍä°ë¾¶µ½×îĞ¡×ªÍä°ë¾¶
+			//é™ä½ç›®æ ‡è§’é€Ÿåº¦ï¼Œé…åˆå‰è¿›é€Ÿåº¦ï¼Œæé«˜è½¬å¼¯åŠå¾„åˆ°æœ€å°è½¬å¼¯åŠå¾„
 			if(Vz>0)
 				Vz= float_abs(Vx)/(Min_Turn_Radius);
 			else	
@@ -810,29 +810,29 @@ float Vz_to_Akm_Angle(float Vx, float Vz)
 Function: After the top 8 and low 8 figures are integrated into a short type data, the unit reduction is converted
 Input   : 8 bits high, 8 bits low
 Output  : The target velocity of the robot on the X/Y/Z axis
-º¯Êı¹¦ÄÜ£º½«ÉÏÎ»»ú·¢¹ıÀ´µÄ¸ß8Î»ºÍµÍ8Î»Êı¾İÕûºÏ³ÉÒ»¸öshortĞÍÊı¾İºó£¬ÔÙ×öµ¥Î»»¹Ô­»»Ëã
-Èë¿Ú²ÎÊı£º¸ß8Î»£¬µÍ8Î»
-·µ»Ø  Öµ£º»úÆ÷ÈËX/Y/ZÖáµÄÄ¿±êËÙ¶È
+å‡½æ•°åŠŸèƒ½ï¼šå°†ä¸Šä½æœºå‘è¿‡æ¥çš„é«˜8ä½å’Œä½8ä½æ•°æ®æ•´åˆæˆä¸€ä¸ªshortå‹æ•°æ®åï¼Œå†åšå•ä½è¿˜åŸæ¢ç®—
+å…¥å£å‚æ•°ï¼šé«˜8ä½ï¼Œä½8ä½
+è¿”å›  å€¼ï¼šæœºå™¨äººX/Y/Zè½´çš„ç›®æ ‡é€Ÿåº¦
 **************************************************************************/
 float XYZ_Target_Speed_transition(u8 High,u8 Low)
 {
 	//Data conversion intermediate variable
-	//Êı¾İ×ª»»µÄÖĞ¼ä±äÁ¿
+	//æ•°æ®è½¬æ¢çš„ä¸­é—´å˜é‡
 	short transition; 
 	
-	//½«¸ß8Î»ºÍµÍ8Î»ÕûºÏ³ÉÒ»¸ö16Î»µÄshortĞÍÊı¾İ
+	//å°†é«˜8ä½å’Œä½8ä½æ•´åˆæˆä¸€ä¸ª16ä½çš„shortå‹æ•°æ®
 	//The high 8 and low 8 bits are integrated into a 16-bit short data
 	transition=((High<<8)+Low); 
 	return 
-		transition/1000+(transition%1000)*0.001; //Unit conversion, mm/s->m/s //µ¥Î»×ª»», mm/s->m/s						
+		transition/1000+(transition%1000)*0.001; //Unit conversion, mm/s->m/s //å•ä½è½¬æ¢, mm/s->m/s						
 }
 /**************************************************************************
 Function: Serial port 1 sends data
 Input   : The data to send
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú1·¢ËÍÊı¾İ
-Èë¿Ú²ÎÊı£ºÒª·¢ËÍµÄÊı¾İ
-·µ»Ø  Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£1å‘é€æ•°æ®
+å…¥å£å‚æ•°ï¼šè¦å‘é€çš„æ•°æ®
+è¿”å›  å€¼ï¼šæ— 
 **************************************************************************/
 void usart1_send(u8 data)
 {
@@ -843,9 +843,9 @@ void usart1_send(u8 data)
 Function: Serial port 2 sends data
 Input   : The data to send
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú2·¢ËÍÊı¾İ
-Èë¿Ú²ÎÊı£ºÒª·¢ËÍµÄÊı¾İ
-·µ»Ø  Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£2å‘é€æ•°æ®
+å…¥å£å‚æ•°ï¼šè¦å‘é€çš„æ•°æ®
+è¿”å›  å€¼ï¼šæ— 
 **************************************************************************/
 void usart2_send(u8 data)
 {
@@ -856,9 +856,9 @@ void usart2_send(u8 data)
 Function: Serial port 3 sends data
 Input   : The data to send
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú3·¢ËÍÊı¾İ
-Èë¿Ú²ÎÊı£ºÒª·¢ËÍµÄÊı¾İ
-·µ»Ø  Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£3å‘é€æ•°æ®
+å…¥å£å‚æ•°ï¼šè¦å‘é€çš„æ•°æ®
+è¿”å›  å€¼ï¼šæ— 
 **************************************************************************/
 void usart3_send(u8 data)
 {
@@ -870,9 +870,9 @@ void usart3_send(u8 data)
 Function: Serial port 4 sends data
 Input   : The data to send
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú4·¢ËÍÊı¾İ
-Èë¿Ú²ÎÊı£ºÒª·¢ËÍµÄÊı¾İ
-·µ»Ø  Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£4å‘é€æ•°æ®
+å…¥å£å‚æ•°ï¼šè¦å‘é€çš„æ•°æ®
+è¿”å›  å€¼ï¼šæ— 
 **************************************************************************/
 void usart4_send(u8 data)
 {
@@ -885,9 +885,9 @@ void usart4_send(u8 data)
 Function: Serial port 5 sends data
 Input   : The data to send
 Output  : none
-º¯Êı¹¦ÄÜ£º´®¿Ú5·¢ËÍÊı¾İ
-Èë¿Ú²ÎÊı£ºÒª·¢ËÍµÄÊı¾İ
-·µ»Ø  Öµ£ºÎŞ
+å‡½æ•°åŠŸèƒ½ï¼šä¸²å£5å‘é€æ•°æ®
+å…¥å£å‚æ•°ï¼šè¦å‘é€çš„æ•°æ®
+è¿”å›  å€¼ï¼šæ— 
 **************************************************************************/
 void usart5_send(u8 data)
 {
@@ -906,59 +906,59 @@ void UART5_PutStr(char *str)
 }
 
 
-int S1Pos=1500,S2Pos=1500,S3Pos=1500;	   //¶æ»úÂö¿íÖµ
+int S1Pos=1500,S2Pos=1500,S3Pos=1500;	   //èˆµæœºè„‰å®½å€¼
 u32 getservo1time,getservo2time,getservo3time;
 void ServoDataParse(char *str)
 {
-	u8 servo_id=0;		   //¶æ»úºÅ
-	u16 servo_pos=0;	   //¶æ»úÂö¿íÖµ
-	u16 servo_time=0;	   //Ö´ĞĞÊ±¼ä
-	u8 id_now=0;		   //±àºÅ½âÎöÖĞ¼ä±äÁ¿
-	u8 pos_now=0;		   //Âö¿í½âÎöÖĞ¼ä±äÁ¿
-	u8 time_now=0;		   //Ö´ĞĞÊ±¼ä½âÎöÖĞ¼ä±äÁ¿
-	u8 flag_id=0;		   //±ê¼Ç³öÏÖ¹ı#
-	u8 flag_pos=0;		   //±ê¼Ç³öÏÖ¹ıP
-	u8 flag_time=0;		   //±ê¼Ç³öÏÖ¹ıT
+	u8 servo_id=0;		   //èˆµæœºå·
+	u16 servo_pos=0;	   //èˆµæœºè„‰å®½å€¼
+	u16 servo_time=0;	   //æ‰§è¡Œæ—¶é—´
+	u8 id_now=0;		   //ç¼–å·è§£æä¸­é—´å˜é‡
+	u8 pos_now=0;		   //è„‰å®½è§£æä¸­é—´å˜é‡
+	u8 time_now=0;		   //æ‰§è¡Œæ—¶é—´è§£æä¸­é—´å˜é‡
+	u8 flag_id=0;		   //æ ‡è®°å‡ºç°è¿‡#
+	u8 flag_pos=0;		   //æ ‡è®°å‡ºç°è¿‡P
+	u8 flag_time=0;		   //æ ‡è®°å‡ºç°è¿‡T
 	u16 i=0;
- // UART_PutStr(str);//    ´®¿Ú1·¢ËÍ³öÈ¥Õâ¸öÃüÁî
+ // UART_PutStr(str);//    ä¸²å£1å‘é€å‡ºå»è¿™ä¸ªå‘½ä»¤
 
   if (Parse_String_Cmd(str))
 		return;
 	
 	while( str[i]!='!'  && i < 255)
 	{
-		if(flag_id==1)	 				//³öÏÖ¹ı#
+		if(flag_id==1)	 				//å‡ºç°è¿‡#
 		{
 
 		  
-			if(str[i]!='P')				//Èç¹ûµ±Ç°×Ö·û²»ÊÇP
+			if(str[i]!='P')				//å¦‚æœå½“å‰å­—ç¬¦ä¸æ˜¯P
 			{
-				id_now=str[i]-'0';      //°Ñµ±Ç°Êı×Ö×Ö·û×ª»¯³ÉÊı×ÖµÄÖµ
+				id_now=str[i]-'0';      //æŠŠå½“å‰æ•°å­—å­—ç¬¦è½¬åŒ–æˆæ•°å­—çš„å€¼
 				servo_id=servo_id*10+id_now;
 			}
-			else  						//µ±Ç°×Ö·ûÊÇP
+			else  						//å½“å‰å­—ç¬¦æ˜¯P
 				flag_id=0;
 		}
 
-		if(flag_pos==1)				    //³öÏÖ¹ıP
+		if(flag_pos==1)				    //å‡ºç°è¿‡P
 		{
 		  //  usart1_send(str[i]);
 			if(str[i]>='0' && str[i]<='9')	
-			{							//µ±Ç°×Ö·ûÊÇ³öÏÖpÖ®ºóµÄ·Ç#·ÇTµÄ×Ö·û
-				pos_now=str[i]-'0';     //°Ñµ±Ç°Êı×Ö×Ö·û×ª»¯³ÉÊı×ÖµÄÖµ
+			{							//å½“å‰å­—ç¬¦æ˜¯å‡ºç°pä¹‹åçš„é#éTçš„å­—ç¬¦
+				pos_now=str[i]-'0';     //æŠŠå½“å‰æ•°å­—å­—ç¬¦è½¬åŒ–æˆæ•°å­—çš„å€¼
 				servo_pos=servo_pos*10+pos_now;
 			}
 		}
 		
         #if 0
-		if(flag_time==1)				//³öÏÖÁËT
+		if(flag_time==1)				//å‡ºç°äº†T
 		{
-			time_now=str[i]-'0';//°Ñµ±Ç°Êı×Ö×Ö·û×ª»¯³ÉÊı×ÖµÄÖµ
+			time_now=str[i]-'0';//æŠŠå½“å‰æ•°å­—å­—ç¬¦è½¬åŒ–æˆæ•°å­—çš„å€¼
 			servo_time=servo_time*10+time_now;
-			UartRec[0]=servo_time;	   	//Ö´ĞĞÊ±¼ä·ÅÔÚ¡¾0¡¿Î»ÖÃ
+			UartRec[0]=servo_time;	   	//æ‰§è¡Œæ—¶é—´æ”¾åœ¨ã€0ã€‘ä½ç½®
 			if(str[i+1]=='\r')
 			{	
-			  RrcStr_to_pwm();  //°ÑÖ¸ÁîµÄÓĞĞ§ÖµËÍµ½ÏàÓ¦Î»ÖÃ
+			  RrcStr_to_pwm();  //æŠŠæŒ‡ä»¤çš„æœ‰æ•ˆå€¼é€åˆ°ç›¸åº”ä½ç½®
 			}
 		}
 	    if(str[i]=='T')
@@ -1000,16 +1000,16 @@ void ServoDataParse(char *str)
 Function: Calculates the check bits of data to be sent/received
 Input   : Count_Number: The first few digits of a check; Mode: 0-Verify the received data, 1-Validate the sent data
 Output  : Check result
-º¯Êı¹¦ÄÜ£º¼ÆËãÒª·¢ËÍ/½ÓÊÕµÄÊı¾İĞ£Ñé½á¹û
-Èë¿Ú²ÎÊı£ºCount_Number£ºĞ£ÑéµÄÇ°¼¸Î»Êı£»Mode£º0-¶Ô½ÓÊÕÊı¾İ½øĞĞĞ£Ñé£¬1-¶Ô·¢ËÍÊı¾İ½øĞĞĞ£Ñé
-·µ»Ø  Öµ£ºĞ£Ñé½á¹û
+å‡½æ•°åŠŸèƒ½ï¼šè®¡ç®—è¦å‘é€/æ¥æ”¶çš„æ•°æ®æ ¡éªŒç»“æœ
+å…¥å£å‚æ•°ï¼šCount_Numberï¼šæ ¡éªŒçš„å‰å‡ ä½æ•°ï¼›Modeï¼š0-å¯¹æ¥æ”¶æ•°æ®è¿›è¡Œæ ¡éªŒï¼Œ1-å¯¹å‘é€æ•°æ®è¿›è¡Œæ ¡éªŒ
+è¿”å›  å€¼ï¼šæ ¡éªŒç»“æœ
 **************************************************************************/
 u8 Check_Sum(unsigned char Count_Number,unsigned char Mode)
 {
 	unsigned char check_sum=0,k;
 	
 	//Validate the data to be sent
-	//¶ÔÒª·¢ËÍµÄÊı¾İ½øĞĞĞ£Ñé
+	//å¯¹è¦å‘é€çš„æ•°æ®è¿›è¡Œæ ¡éªŒ
 	if(Mode==1)
 	for(k=0;k<Count_Number;k++)
 	{
@@ -1017,7 +1017,7 @@ u8 Check_Sum(unsigned char Count_Number,unsigned char Mode)
 	}
 	
 	//Verify the data received
-	//¶Ô½ÓÊÕµ½µÄÊı¾İ½øĞĞĞ£Ñé
+	//å¯¹æ¥æ”¶åˆ°çš„æ•°æ®è¿›è¡Œæ ¡éªŒ
 	if(Mode==0)
 	for(k=0;k<Count_Number;k++)
 	{

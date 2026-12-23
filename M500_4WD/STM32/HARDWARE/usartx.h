@@ -9,11 +9,11 @@
 #define DATA_STK_SIZE   512 
 #define DATA_TASK_PRIO  4
 
-#define RC_TASK_PRIO		5     //ÈÎÎñÓÅÏÈ¼¶
-#define RC_STK_SIZE 		256   //ÈÎÎñ¶ÑÕ»´óĞ¡
+#define RC_TASK_PRIO		5     //ä»»åŠ¡ä¼˜å…ˆçº§
+#define RC_STK_SIZE 		256   //ä»»åŠ¡å †æ ˆå¤§å°
 
-#define FRAME_HEADER 0X7B //·¢ËÍÊı¾İµÄÖ¡Í·
-#define FRAME_TAIL 0X7D //·¢ËÍÊı¾İµÄÖ¡Í·
+#define FRAME_HEADER 0X7B //å‘é€æ•°æ®çš„å¸§å¤´
+#define FRAME_TAIL 0X7D //å‘é€æ•°æ®çš„å¸§å¤´
 
 #define SEND_DATA_SIZE 24
 #define RECEIVE_DATA_SIZE 11
@@ -26,29 +26,29 @@
 
 
 //#pragma pack(1)
-/*****ÓÃÓÚ´æ·ÅÍÓÂİÒÇ¼ÓËÙ¶È¼ÆÈıÖáÊı¾İ½á¹¹Ìå*****/
+/*****ç”¨äºå­˜æ”¾é™€èºä»ªåŠ é€Ÿåº¦è®¡ä¸‰è½´æ•°æ®ç»“æ„ä½“*****/
 typedef struct __Mpu6050_Data_ 
 {
-	short X_data; //2 bytes //2¸ö×Ö½Ú
-	short Y_data; //2 bytes //2¸ö×Ö½Ú
-	short Z_data; //2 bytes //2¸ö×Ö½Ú
+	short X_data; //2 bytes //2ä¸ªå­—èŠ‚
+	short Y_data; //2 bytes //2ä¸ªå­—èŠ‚
+	short Z_data; //2 bytes //2ä¸ªå­—èŠ‚
 }Mpu6050_Data;
 
 /*******The structure of the serial port sending data************/
-/*******´®¿Ú·¢ËÍÊı¾İµÄ½á¹¹Ìå*************************************/
+/*******ä¸²å£å‘é€æ•°æ®çš„ç»“æ„ä½“*************************************/
 typedef struct _SEND_DATA_  
 {
 	unsigned char buffer[SEND_DATA_SIZE];
 	struct _Sensor_Str_
 	{
-		unsigned char Frame_Header; //1¸ö×Ö½Ú
-		short X_speed;	            //2 bytes //2¸ö×Ö½Ú
-		short Y_speed;              //2 bytes //2¸ö×Ö½Ú
-		short Z_speed;              //2 bytes //2¸ö×Ö½Ú
-		short Power_Voltage;        //2 bytes //2¸ö×Ö½Ú
-		Mpu6050_Data Accelerometer; //6 bytes //6¸ö×Ö½Ú
-		Mpu6050_Data Gyroscope;     //6 bytes //6¸ö×Ö½Ú	
-		unsigned char Frame_Tail;  //1¸ö×Ö½Ú
+		unsigned char Frame_Header; //1ä¸ªå­—èŠ‚
+		short X_speed;	            //2 bytes //2ä¸ªå­—èŠ‚
+		short Y_speed;              //2 bytes //2ä¸ªå­—èŠ‚
+		short Z_speed;              //2 bytes //2ä¸ªå­—èŠ‚
+		short Power_Voltage;        //2 bytes //2ä¸ªå­—èŠ‚
+		Mpu6050_Data Accelerometer; //6 bytes //6ä¸ªå­—èŠ‚
+		Mpu6050_Data Gyroscope;     //6 bytes //6ä¸ªå­—èŠ‚	
+		unsigned char Frame_Tail;  //1ä¸ªå­—èŠ‚
 	}Sensor_Str;
 }SEND_DATA;
 
@@ -57,11 +57,11 @@ typedef struct _RECEIVE_DATA_
 	unsigned char buffer[RECEIVE_DATA_SIZE];
 	struct _Control_Str_
 	{
-		unsigned char Frame_Header; //1 bytes //1¸ö×Ö½Ú
-		float X_speed;	            //4 bytes //4¸ö×Ö½Ú
-		float Y_speed;              //4 bytes //4¸ö×Ö½Ú
-		float Z_speed;              //4 bytes //4¸ö×Ö½Ú
-		unsigned char Frame_Tail;   //1 bytes //1¸ö×Ö½Ú
+		unsigned char Frame_Header; //1 bytes //1ä¸ªå­—èŠ‚
+		float X_speed;	            //4 bytes //4ä¸ªå­—èŠ‚
+		float Y_speed;              //4 bytes //4ä¸ªå­—èŠ‚
+		float Z_speed;              //4 bytes //4ä¸ªå­—èŠ‚
+		unsigned char Frame_Tail;   //1 bytes //1ä¸ªå­—èŠ‚
 	}Control_Str;
 }RECEIVE_DATA;
 

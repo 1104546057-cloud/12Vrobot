@@ -1,46 +1,46 @@
 #include "system.h"
 
-//Task priority    //ÈÎÎñÓÅÏÈ¼¶
+//Task priority    //ä»»åŠ¡ä¼˜å…ˆçº§
 #define START_TASK_PRIO	1
 
-//Task stack size //ÈÎÎñ¶ÑÕ»´óĞ¡	
+//Task stack size //ä»»åŠ¡å †æ ˆå¤§å°	
 #define START_STK_SIZE 	256  
 
-//Task handle     //ÈÎÎñ¾ä±ú
+//Task handle     //ä»»åŠ¡å¥æŸ„
 TaskHandle_t StartTask_Handler;
 
-//Task function   //ÈÎÎñº¯Êı
+//Task function   //ä»»åŠ¡å‡½æ•°
 void start_task(void *pvParameters);
 
-//Main function //Ö÷º¯Êı
+//Main function //ä¸»å‡½æ•°
 int main(void)
 { 
-    systemInit(); //Hardware initialization //Ó²¼ş³õÊ¼»¯
+    systemInit(); //Hardware initialization //ç¡¬ä»¶åˆå§‹åŒ–
 	
-	//Create the start task //´´½¨¿ªÊ¼ÈÎÎñ
-	xTaskCreate((TaskFunction_t )start_task,            //Task function   //ÈÎÎñº¯Êı
-							(const char*    )"start_task",          //Task name       //ÈÎÎñÃû³Æ
-							(uint16_t       )START_STK_SIZE,        //Task stack size //ÈÎÎñ¶ÑÕ»´óĞ¡
-							(void*          )NULL,                  //Arguments passed to the task function //´«µİ¸øÈÎÎñº¯ÊıµÄ²ÎÊı
-							(UBaseType_t    )START_TASK_PRIO,       //Task priority   //ÈÎÎñÓÅÏÈ¼¶
-							(TaskHandle_t*  )&StartTask_Handler);   //Task handle     //ÈÎÎñ¾ä±ú    					
-	vTaskStartScheduler();  //Enables task scheduling //¿ªÆôÈÎÎñµ÷¶È	
+	//Create the start task //åˆ›å»ºå¼€å§‹ä»»åŠ¡
+	xTaskCreate((TaskFunction_t )start_task,            //Task function   //ä»»åŠ¡å‡½æ•°
+							(const char*    )"start_task",          //Task name       //ä»»åŠ¡åç§°
+							(uint16_t       )START_STK_SIZE,        //Task stack size //ä»»åŠ¡å †æ ˆå¤§å°
+							(void*          )NULL,                  //Arguments passed to the task function //ä¼ é€’ç»™ä»»åŠ¡å‡½æ•°çš„å‚æ•°
+							(UBaseType_t    )START_TASK_PRIO,       //Task priority   //ä»»åŠ¡ä¼˜å…ˆçº§
+							(TaskHandle_t*  )&StartTask_Handler);   //Task handle     //ä»»åŠ¡å¥æŸ„    					
+	vTaskStartScheduler();  //Enables task scheduling //å¼€å¯ä»»åŠ¡è°ƒåº¦	
 }
 
  
-//Start task task function //¿ªÊ¼ÈÎÎñÈÎÎñº¯Êı
+//Start task task function //å¼€å§‹ä»»åŠ¡ä»»åŠ¡å‡½æ•°
 void start_task(void *pvParameters)
 {
-    taskENTER_CRITICAL(); //Enter the critical area //½øÈëÁÙ½çÇø
-    //Create the task     //´´½¨ÈÎÎñ
-   	xTaskCreate(Balance_task,  "Balance_task",  BALANCE_STK_SIZE,  NULL, BALANCE_TASK_PRIO,  NULL);	// Vehicle motion control task //Ğ¡³µÔË¶¯¿ØÖÆÈÎÎñ
-	xTaskCreate(MPU6050_task,  "MPU6050_task",  MPU6050_STK_SIZE,  NULL, MPU6050_TASK_PRIO,  NULL);	// IMU data read task //IMUÊı¾İ¶ÁÈ¡ÈÎÎñ 
-    xTaskCreate(show_task,     "show_task",     SHOW_STK_SIZE,     NULL, SHOW_TASK_PRIO,     NULL); // The OLED display displays tasks //OLEDÏÔÊ¾ÆÁÏÔÊ¾ÈÎÎñ
-    xTaskCreate(led_task,      "led_task",      LED_STK_SIZE,      NULL, LED_TASK_PRIO,      NULL);	// LED light flashing task //LEDµÆÉÁË¸ÈÎÎñ
-    xTaskCreate(pstwo_task,    "PSTWO_task",    PS2_STK_SIZE,      NULL, PS2_TASK_PRIO,      NULL);	// Read the PS2 controller task //¶ÁÈ¡PS2ÊÖ±úÈÎÎñ
-    xTaskCreate(data_task,     "DATA_task",     DATA_STK_SIZE,     NULL, DATA_TASK_PRIO,     NULL);	// Usartx3, Usartx1 and CAN send data task //´®¿Ú3¡¢´®¿Ú1¡¢CAN·¢ËÍÊı¾İÈÎÎñ
-    vTaskDelete(StartTask_Handler); //Delete the start task    //É¾³ı¿ªÊ¼ÈÎÎñ
-    taskEXIT_CRITICAL();            //Exit the critical section//ÍË³öÁÙ½çÇø
+    taskENTER_CRITICAL(); //Enter the critical area //è¿›å…¥ä¸´ç•ŒåŒº
+    //Create the task     //åˆ›å»ºä»»åŠ¡
+   	xTaskCreate(Balance_task,  "Balance_task",  BALANCE_STK_SIZE,  NULL, BALANCE_TASK_PRIO,  NULL);	// Vehicle motion control task //å°è½¦è¿åŠ¨æ§åˆ¶ä»»åŠ¡
+	xTaskCreate(MPU6050_task,  "MPU6050_task",  MPU6050_STK_SIZE,  NULL, MPU6050_TASK_PRIO,  NULL);	// IMU data read task //IMUæ•°æ®è¯»å–ä»»åŠ¡ 
+    xTaskCreate(show_task,     "show_task",     SHOW_STK_SIZE,     NULL, SHOW_TASK_PRIO,     NULL); // The OLED display displays tasks //OLEDæ˜¾ç¤ºå±æ˜¾ç¤ºä»»åŠ¡
+    xTaskCreate(led_task,      "led_task",      LED_STK_SIZE,      NULL, LED_TASK_PRIO,      NULL);	// LED light flashing task //LEDç¯é—ªçƒä»»åŠ¡
+    xTaskCreate(pstwo_task,    "PSTWO_task",    PS2_STK_SIZE,      NULL, PS2_TASK_PRIO,      NULL);	// Read the PS2 controller task //è¯»å–PS2æ‰‹æŸ„ä»»åŠ¡
+    xTaskCreate(data_task,     "DATA_task",     DATA_STK_SIZE,     NULL, DATA_TASK_PRIO,     NULL);	// Usartx3, Usartx1 and CAN send data task //ä¸²å£3ã€ä¸²å£1ã€CANå‘é€æ•°æ®ä»»åŠ¡
+    vTaskDelete(StartTask_Handler); //Delete the start task    //åˆ é™¤å¼€å§‹ä»»åŠ¡
+    taskEXIT_CRITICAL();            //Exit the critical section//é€€å‡ºä¸´ç•ŒåŒº
 }
 
 

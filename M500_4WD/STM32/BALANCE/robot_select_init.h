@@ -4,19 +4,19 @@
 #include "system.h"
 
 //Parameter structure of robot
-//»úÆ÷ÈË²ÎÊı½á¹¹Ìå
+//æœºå™¨äººå‚æ•°ç»“æ„ä½“
 typedef struct  
 {
-  float WheelSpacing;      //Wheelspacing, Mec_Car is half wheelspacing //ÂÖ¾à ÂóÂÖ³µÎª°ëÂÖ¾à
-  float AxleSpacing;       //Axlespacing, Mec_Car is half axlespacing //Öá¾à ÂóÂÖ³µÎª°ëÖá¾à	
-  float GearRatio;           //Motor_gear_ratio //µç»ú¼õËÙ±È
-  int EncoderAccuracy;     //Number_of_encoder_lines //±àÂëÆ÷¾«¶È(±àÂëÆ÷ÏßÊı)
-  float WheelDiameter;     //Diameter of driving wheel //Ö÷¶¯ÂÖÖ±¾¶	
-  float OmniTurnRadiaus;   //Rotation radius of omnidirectional trolley //È«ÏòÂÖĞ¡³µĞı×ª°ë¾¶	
+  float WheelSpacing;      //Wheelspacing, Mec_Car is half wheelspacing //è½®è· éº¦è½®è½¦ä¸ºåŠè½®è·
+  float AxleSpacing;       //Axlespacing, Mec_Car is half axlespacing //è½´è· éº¦è½®è½¦ä¸ºåŠè½´è·	
+  float GearRatio;           //Motor_gear_ratio //ç”µæœºå‡é€Ÿæ¯”
+  int EncoderAccuracy;     //Number_of_encoder_lines //ç¼–ç å™¨ç²¾åº¦(ç¼–ç å™¨çº¿æ•°)
+  float WheelDiameter;     //Diameter of driving wheel //ä¸»åŠ¨è½®ç›´å¾„	
+  float OmniTurnRadiaus;   //Rotation radius of omnidirectional trolley //å…¨å‘è½®å°è½¦æ—‹è½¬åŠå¾„	
 }Robot_Parament_InitTypeDef;
 
 // Encoder structure
-//±àÂëÆ÷½á¹¹Ìå
+//ç¼–ç å™¨ç»“æ„ä½“
 typedef struct  
 {
  
@@ -32,7 +32,7 @@ typedef struct
 
 //The minimum turning radius of Ackermann models is determined by the mechanical structure: 
 //the maximum Angle of the wheelbase, wheelbase and front wheels
-//°¢¿ËÂü³µĞÍµÄ×îĞ¡×ªÍä°ë¾¶£¬ÓÉ»úĞµ½á¹¹¾ö¶¨£ºÂÖ¾à¡¢Öá¾à¡¢Ç°ÂÖ×î´ó×ª½Ç
+//é˜¿å…‹æ›¼è½¦å‹çš„æœ€å°è½¬å¼¯åŠå¾„ï¼Œç”±æœºæ¢°ç»“æ„å†³å®šï¼šè½®è·ã€è½´è·ã€å‰è½®æœ€å¤§è½¬è§’
 #define MINI_AKM_MIN_TURN_RADIUS 0.350f 
 
 
@@ -190,7 +190,7 @@ typedef struct
 #define Diff_wheelSpacing        0.155f
 
 //Motor_gear_ratio
-//µç»ú¼õËÙ±È
+//ç”µæœºå‡é€Ÿæ¯”
 #define   GEAR_5F     5 
 #define   GEAR_10F    10.41f 
 #define   GEAR_18F    18 
@@ -206,23 +206,23 @@ typedef struct
 #define   GEAR_75F    75  
 #define   GEAR_90F    90  
 
-#define   M1_REVERSE    0    // µç»ú1×ª¶¯·½ÏòÉèÖÃ 
-#define   M2_REVERSE    0    // µç»ú2×ª¶¯·½ÏòÉèÖÃ 
-#define   M3_REVERSE    1    // µç»ú3×ª¶¯·½ÏòÉèÖÃ 
-#define   M4_REVERSE    1    // µç»ú4×ª¶¯·½ÏòÉèÖÃ 
+#define   M1_REVERSE    0    // ç”µæœº1è½¬åŠ¨æ–¹å‘è®¾ç½® 
+#define   M2_REVERSE    0    // ç”µæœº2è½¬åŠ¨æ–¹å‘è®¾ç½® 
+#define   M3_REVERSE    1    // ç”µæœº3è½¬åŠ¨æ–¹å‘è®¾ç½® 
+#define   M4_REVERSE    1    // ç”µæœº4è½¬åŠ¨æ–¹å‘è®¾ç½® 
 
-#define   HALL1_REVERSE  1   // ±àÂëÆ÷·½ÏòÉèÖÃ 
-#define   HALL2_REVERSE  1   // ±àÂëÆ÷·½ÏòÉèÖÃ 
-#define   HALL3_REVERSE  1   // ±àÂëÆ÷·½ÏòÉèÖÃ 
-#define   HALL4_REVERSE  1   // ±àÂëÆ÷·½ÏòÉèÖÃ 
+#define   HALL1_REVERSE  1   // ç¼–ç å™¨æ–¹å‘è®¾ç½® 
+#define   HALL2_REVERSE  1   // ç¼–ç å™¨æ–¹å‘è®¾ç½® 
+#define   HALL3_REVERSE  1   // ç¼–ç å™¨æ–¹å‘è®¾ç½® 
+#define   HALL4_REVERSE  1   // ç¼–ç å™¨æ–¹å‘è®¾ç½® 
 
 
 #define BATTERY_4S               0
-#define HIGH_POWER_DRIVER_V2     0  //  0: Ê¹ÓÃ°åÔØµç»úÇı¶¯Æ÷¡£  1: Ê¹ÓÃÉîÁª´ó¹¦ÂÊµç»úÇı¶¯Æ÷V2
-#define HIGH_POWER_DRIVER_V3     0  //  0: Ê¹ÓÃ°åÔØµç»úÇı¶¯Æ÷¡£  1: Ê¹ÓÃÉîÁª´ó¹¦ÂÊµç»úÇı¶¯Æ÷V3
+#define HIGH_POWER_DRIVER_V2     0  //  0: ä½¿ç”¨æ¿è½½ç”µæœºé©±åŠ¨å™¨ã€‚  1: ä½¿ç”¨æ·±è”å¤§åŠŸç‡ç”µæœºé©±åŠ¨å™¨V2
+#define HIGH_POWER_DRIVER_V3     0  //  0: ä½¿ç”¨æ¿è½½ç”µæœºé©±åŠ¨å™¨ã€‚  1: ä½¿ç”¨æ·±è”å¤§åŠŸç‡ç”µæœºé©±åŠ¨å™¨V3
 
 //Number_of_encoder_lines
-//±àÂëÆ÷¾«¶È
+//ç¼–ç å™¨ç²¾åº¦
 #define		Photoelectric_1000 1000
 #define		Photoelectric_500  500
 #define		Photoelectric_448  448
@@ -232,7 +232,7 @@ typedef struct
 #define	    Hall_11            11
 
 //Mecanum wheel tire diameter series
-//ÂóÂÖÂÖÌ¥Ö±¾¶
+//éº¦è½®è½®èƒç›´å¾„
 #define		Mecanum_60  0.060f
 #define		Mecanum_75  0.075f
 #define		Mecanum_97  0.097f
@@ -243,7 +243,7 @@ typedef struct
 #define		Mecanum_152 0.152f
  
 //Omni wheel tire diameter series
-//ÂÖ¾¶È«ÏòÂÖÖ±¾¶ÏµÁĞ
+//è½®å¾„å…¨å‘è½®ç›´å¾„ç³»åˆ—
 #define	  FullDirecion_60  0.060
 #define	  FullDirecion_75  0.075
 #define	  FullDirecion_127 0.127
@@ -252,7 +252,7 @@ typedef struct
 #define	  FullDirecion_217 0.217
 
 //Black tire, tank_car wheel diameter
-//ºÚÉ«ÂÖÌ¥¡¢ÂÄ´ø³µÂÖÖ±¾¶
+//é»‘è‰²è½®èƒã€å±¥å¸¦è½¦è½®ç›´å¾„
 #if T500
   #define	  Black_WheelDiameter   0.0583f   
 #elif TS500
@@ -303,19 +303,19 @@ typedef struct
 #endif
 
 //Rotation radius of omnidirectional trolley
-//È«ÏòÂÖĞ¡³µĞı×ª°ë¾¶
+//å…¨å‘è½®å°è½¦æ—‹è½¬åŠå¾„
 #define   Omni_Turn_Radiaus_109 0.109
 #define   Omni_Turn_Radiaus_164 0.164
 #define   Omni_Turn_Radiaus_180 0.180
 #define   Omni_Turn_Radiaus_290 0.290
 
 //The encoder octave depends on the encoder initialization Settings
-//±àÂëÆ÷±¶ÆµÊı£¬È¡¾öÓÚ±àÂëÆ÷³õÊ¼»¯ÉèÖÃ
+//ç¼–ç å™¨å€é¢‘æ•°ï¼Œå–å†³äºç¼–ç å™¨åˆå§‹åŒ–è®¾ç½®
 #define   EncoderMultiples  4
 //Encoder data reading frequency
-//±àÂëÆ÷Êı¾İ¶ÁÈ¡ÆµÂÊ
+//ç¼–ç å™¨æ•°æ®è¯»å–é¢‘ç‡
 #define   CONTROL_FREQUENCY 100
-//#define PI 3.1415f  //PI //Ô²ÖÜÂÊ
+//#define PI 3.1415f  //PI //åœ†å‘¨ç‡
 
 void Robot_Select(void);
 void Robot_Init(double wheelspacing, float axlespacing, float omni_turn_radiaus, float gearratio,float Accuracy,float tyre_diameter);
