@@ -10,6 +10,7 @@
 |---|---|---|
 | `M500_4WD/` | M500 四驱轮式车 | ROS `/cmd_vel` → 串口 3 → 四轮速度 → PWM → 电机 |
 | `L150Pro_Akm/` | WHEELTEC L150Pro 阿克曼车 | APP / 手柄 → 后轮速度 + 前轮舵机 → 电机 |
+| `Tank_Tracked/` | 履带坦克 | ROS `/cmd_vel` → 串口 3 → 左右履带速度 → PWM → 电机 |
 
 后续车型建议继续使用：
 
@@ -29,6 +30,7 @@ docs/
 |---|---|
 | [`docs/M500_4WD/cmd_vel到电机主线详解.md`](docs/M500_4WD/cmd_vel到电机主线详解.md) | M500 从 `/cmd_vel` 到电机 |
 | [`docs/L150Pro_Akm/控制到电机主线详解.md`](docs/L150Pro_Akm/控制到电机主线详解.md) | L150Pro 阿克曼从控制指令到电机和舵机 |
+| [`docs/Tank_Tracked/cmd_vel到电机主线详解.md`](docs/Tank_Tracked/cmd_vel到电机主线详解.md) | 履带坦克从 `/cmd_vel` 到左右电机 |
 
 ## M500_4WD
 
@@ -46,3 +48,14 @@ docs/
 | `L150Pro_Akm/STM32/` | C30D V2.0 霍尔编码器固件主线源码 |
 
 这套 L150Pro 资料包里的 V2.0 固件以 APP、手柄、雷达和巡线为主。串口 1 的 ROS 接收中断目前只读数据、不解析速度帧。
+
+## Tank_Tracked
+
+| 目录 | 内容 |
+|---|---|
+| `Tank_Tracked/STM32/` | 多车型蓝牙/ROS 固件主线源码，履带档使用 `T800S_PRO` 参数 |
+| `Tank_Tracked/ROS1/` | ROS1 底盘驱动 |
+| `Tank_Tracked/ROS2/` | ROS2 底盘驱动，含 `tank.launch.py` |
+| `Tank_Tracked/keyboard/` | 发布 `/cmd_vel` 的键盘节点 |
+
+资料目录 `坦克小车开发手册` 里有手册、协议和 ROS 驱动包，没有单独的 STM32 工程。上传的 STM32 源码来自本机 `stm32_F407VET6_6250_bluetooth`。使用时电位器要拨到履带档，`Car_Mode == 5`。
