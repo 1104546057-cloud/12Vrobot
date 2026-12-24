@@ -50,21 +50,7 @@ https://github.com/1104546057-cloud/12Vrobot
 
 ## 0. 先看整条路
 
-```mermaid
-flowchart TD
-    A["键盘 / 导航节点<br/>发布 /cmd_vel"] --> B["底盘驱动节点<br/>Cmd_Vel_Callback"]
-    B --> C["11 字节串口帧<br/>115200"]
-    C --> D["STM32 串口3 接收中断<br/>USART3_IRQHandler"]
-    D --> E["全局变量<br/>Move_X Move_Z"]
-    E --> F["Balance_task 每 10ms<br/>Drive_Motor"]
-    F --> G["左右履带目标速度<br/>MOTOR_A/B.Target"]
-    H["左右编码器<br/>Read_Encoder"] --> I["实际履带速度<br/>MOTOR_A/B.Encoder"]
-    G --> J["增量式 PI<br/>Incremental_PI_A/B"]
-    I --> J
-    J --> K["MOTOR_A/B.Motor_Pwm"]
-    K --> L["Set_Pwm 写定时器"]
-    L --> M["左右履带电机"]
-```
+![从 /cmd_vel 到左右履带电机的整条主线](images/00_mainline_flow.png)
 
 这条路可以分成两大段：
 

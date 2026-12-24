@@ -42,21 +42,7 @@ https://github.com/1104546057-cloud/12Vrobot
 
 ## 0. 先看整条路
 
-```mermaid
-flowchart TD
-    A["键盘 / 导航节点<br/>发布 /cmd_vel"] --> B["底盘驱动节点<br/>Cmd_Vel_Callback"]
-    B --> C["11 字节串口帧<br/>115200"]
-    C --> D["STM32 串口3 接收中断<br/>USART3_IRQHandler"]
-    D --> E["全局变量<br/>Move_X Move_Y Move_Z"]
-    E --> F["Balance_task 每 10ms<br/>Drive_Motor"]
-    F --> G["四个轮子目标速度<br/>MOTOR_A~D.Target"]
-    H["四个编码器<br/>Read_Encoder"] --> I["实际轮速<br/>MOTOR_A~D.Encoder"]
-    G --> J["增量式 PI<br/>Incremental_PI_A~D"]
-    I --> J
-    J --> K["MOTOR_A~D.Motor_Pwm"]
-    K --> L["Set_Pwm 写定时器"]
-    L --> M["AT8236 驱动四个电机"]
-```
+![从 /cmd_vel 到四个电机的整条主线](images/00_mainline_flow.png)
 
 这条路可以分成两大段：
 
@@ -481,21 +467,7 @@ angular.z = 0.50  ->  500  ->  0x01 0xF4
 
 每收到 1 个字节，硬件就进一次这个函数。它做的事情可以概括成：
 
-```mermaid
-flowchart TD
-    A[收到 1 字节] --> B{开机是否已满 10 秒}
-    B -->|否| C[丢弃]
-    B -->|是| D[写入 Receive_Data.buffer]
-    D --> E{是否收满 11 字节}
-    E -->|否| A
-    E -->|是| F{帧尾是否 0x7D}
-    F -->|否| G[丢弃本帧]
-    F -->|是| H{BCC 校验是否通过}
-    H -->|否| G
-    H -->|是| I[清掉 APP/PS2/CAN 标志]
-    I --> J[还原 Move_X Move_Y Move_Z]
-    J --> K[RosCmdUpdate++]
-```
+![串口3 收帧与校验流程](images/06_usart3_parse_flow.png)
 
 关键代码：
 
@@ -967,26 +939,7 @@ linear.x=0.30, angular.z=0.50
 
 实际发生的事情是：
 
-```mermaid
-sequenceDiagram
-    participant Pub as 发布者
-    participant ROS as 底盘驱动
-    participant UART as 串口3
-    participant IRQ as USART3中断
-    participant Task as Balance_task
-    participant Enc as 编码器
-    participant Mot as 电机
-
-    Pub->>ROS: /cmd_vel 0.30 / 0.50
-    ROS->>UART: 11字节帧 300 / 500
-    UART->>IRQ: 逐字节接收
-    IRQ->>IRQ: 校验通过，写入 Move_X=0.30 Move_Z=0.50
-    Task->>Enc: 每10ms读取实际轮速
-    Task->>Task: Drive_Motor 得到左0.139 右0.461
-    Task->>Task: PI 根据目标与实际算出 PWM
-    Task->>Mot: Set_Pwm 输出到 AT8236
-    Mot-->>Enc: 轮子转动产生新脉冲
-```
+![一次 /cmd_vel 从发出到电机转动的时序](images/07_cmd_vel_sequence.png)
 
 时间关系上要记住：
 
@@ -1000,14 +953,7 @@ sequenceDiagram
 
 电机转起来后，ROS 还要知道车实际走得怎样。这条路方向相反：
 
-```mermaid
-flowchart LR
-    A[四个轮子实际速度] --> B[data_transition 正运动学]
-    B --> C[24字节状态帧]
-    C --> D[USART3_SEND]
-    D --> E[ROS Get_Sensor_Data_New]
-    E --> F[发布 /odom]
-```
+![上行回传：实际速度回到 /odom](images/08_feedback_flow.png)
 
 ### 11.1 STM32 打包实际速度
 

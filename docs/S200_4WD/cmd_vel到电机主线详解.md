@@ -62,20 +62,7 @@ https://github.com/1104546057-cloud/12Vrobot
 
 ## 0. 先看整条路
 
-```mermaid
-flowchart TD
-    A["键盘 / 导航节点<br/>发布 /cmd_vel"] --> B["上位机把速度打成<br/>11 字节串口帧"]
-    B --> C["C63A UART4 接收中断<br/>HAL_UART_RxCpltCallback"]
-    C --> D["SerialControlTask 解析<br/>Vx / Vy / Vz"]
-    D --> E["WriteRobotControlQueue<br/>cmdsource = ROS_CMD"]
-    E --> F["RobotControl_task 每 10ms<br/>Drive_Motor"]
-    F --> G["四轮目标线速度<br/>再换成 rpm"]
-    G --> H["set_MotorRPM 写 CANopen 0x60FF"]
-    H --> I["CAN2 送到两块 ZLAC8015D"]
-    I --> J["驱动器速度环<br/>带动 A/B/C/D 四个轮毂电机"]
-    J --> K["TPDO 0x190 / 0x191<br/>回报实际 rpm"]
-    K --> L["正解得到 feedbackVx / Vz<br/>UART4 回传 24+8 字节"]
-```
+![从 /cmd_vel 到四个轮毂电机的整条主线](images/00_mainline_flow.png)
 
 这条路可以分成两大段：
 
