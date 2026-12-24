@@ -11,6 +11,7 @@
 | `M500_4WD/` | M500 四驱轮式车 | ROS `/cmd_vel` → 串口 3 → 四轮速度 → PWM → 电机 |
 | `L150Pro_Akm/` | WHEELTEC L150Pro 阿克曼车 | APP / 手柄 → 后轮速度 + 前轮舵机 → 电机 |
 | `Tank_Tracked/` | 履带坦克 | ROS `/cmd_vel` → 串口 3 → 左右履带速度 → PWM → 电机 |
+| `R680_Diff/` | WHEELTEC R680 差速型 | ROS 串口 3 的 11 字节帧 → 左右轮速度 → PWM → 电机 |
 
 后续车型建议继续使用：
 
@@ -31,6 +32,7 @@ docs/
 | [`docs/M500_4WD/cmd_vel到电机主线详解.md`](docs/M500_4WD/cmd_vel到电机主线详解.md) | M500 从 `/cmd_vel` 到电机 |
 | [`docs/L150Pro_Akm/控制到电机主线详解.md`](docs/L150Pro_Akm/控制到电机主线详解.md) | L150Pro 阿克曼从控制指令到电机和舵机 |
 | [`docs/Tank_Tracked/cmd_vel到电机主线详解.md`](docs/Tank_Tracked/cmd_vel到电机主线详解.md) | 履带坦克从 `/cmd_vel` 到左右电机 |
+| [`docs/R680_Diff/cmd_vel到电机主线详解.md`](docs/R680_Diff/cmd_vel到电机主线详解.md) | R680 差速型从串口速度指令到左右电机 |
 
 ## M500_4WD
 
@@ -59,3 +61,11 @@ docs/
 | `Tank_Tracked/keyboard/` | 发布 `/cmd_vel` 的键盘节点 |
 
 资料目录 `坦克小车开发手册` 里有手册、协议和 ROS 驱动包，没有单独的 STM32 工程。上传的 STM32 源码来自本机 `stm32_F407VET6_6250_bluetooth`。使用时电位器要拨到履带档，`Car_Mode == 5`。
+
+## R680_Diff
+
+| 目录 | 内容 |
+|---|---|
+| `R680_Diff/STM32/` | C50C 默认源码 `WHEELTEC_C50X_2026.11.04` 的差速主线文件，编译目标为 `Diff_Car` |
+
+资料目录 `2.WHEELTEC R680 ROS大型科研机器人系列底盘资料` 里有手册和 STM32 源码，没有单独的 ROS 底盘驱动包。本文按差速型编写。两轮差速高配常规档是电位器 `type == 0`。
